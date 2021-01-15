@@ -3,23 +3,59 @@
 # Index
 
 Goggles framework Wiki components:
-
 - [DB engine README](https://github.com/steveoro/goggles_db#readme)
 - [API app README](https://github.com/steveoro/goggles_api#readme)
-- [Main app README]() :construction:
-- [Admin app README]() :construction:
+- [Main app README](#) :construction:
+- [Admin app README](#) :construction:
+- [Import app README](#) :construction:
+
+Legacy apps:
+- [Main app README](https://github.com/steveoro/goggles#readme)
+- [Admin app README](https://github.com/steveoro/goggles_admin#readme)
 
 
 
 ## Dev HOW-TOs:
 
-- Topic 1 ...
+- [generic Dev environment setup](HOWTO-dev-generic_dev_environment)
+- [RVM](HOWTO-dev-RVM)
+- [install & configure Guard & Spring or Zeus](HOWTO-dev-Guard_and_Zeus) _(for Rails versions <5.1)_
+- [Git usage and references](HOWTO-dev-git)
+- [Git LFS: how to manage large files with Git](HOWTO-dev-git_lfs)
 
 
-### Admin / Maintenance:
+### Best-practices
+
+- [TDD/BDD work-flow](HOWTO-dev-TDD_BDD_workflow)
+- [Generic development best practices](HOWTO-dev-best_practices)
+
+
+### Debugging & tests
+
+- [Debugging Cucumber/Capybara with Selenium driver](HOWTO-dev-debug_Cucumber_with_Selenium_misc)
+- [Cucumber: same feature, multiple runs](HOWTO-dev-Cucumber_multiple_feature_runs)
+
+
+### Goggles-specific
+
+- [Goggles projects credentials: management and creation](HOWTO-dev-Goggles_credentials)
+
+
+### Docker
+- Part 1: [intro & basic concepts](HOWTO-dev-docker_intro)
+- Part 2: [setup & useful commands](HOWTO-dev-docker_setup)
+- Part 3: [docker-compose](HOWTO-dev-docker_compose)
+- [misc examples](HOWTO-dev-docker_examples)
+- [GogglesAPI: Docker usage](HOWTO-dev-docker_usage_for_GogglesApi): GogglesApi as reference implementation
+- [Goggles: Docker usage](#): WIP :construction:
+- [GogglesAdmin: Docker usage](#): WIP :construction:
+- [GogglesImport: Docker usage](#): WIP :construction:
+
+
+### Maintenance:
 
 - _Main client web-app_
-    - **[Maintenance mode toggle](HOWTO-maintenance)**
+    - [Maintenance mode toggle](HOWTO-maintenance)
 
 - _(Add additional topics here)_
     - Topic 1 ...
@@ -39,4 +75,3 @@ Goggles framework Wiki components:
 ## Misc / additional topics:
 
 - [NVM, NodeJS & YARN install & setup](HOWTO-sysops-install_setup_NVM_Node_YARN)
-

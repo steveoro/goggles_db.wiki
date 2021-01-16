@@ -118,3 +118,44 @@ Consider documenting what you do as much as an imperative to improve the quality
   In other words, if you find yourself using something (a library, a gem, a tool) because "magically it just works" and it develops some kind of binding or dependency with the rest of the project, plan ahead some time to clean-up, deepen & improve your understanding of it, so that you may be able to explain its inner workings even to your team mates.
 
   As said above in "documenting your work", try to add a WiKi page about it, so that others may contribute to it. By sharing knowledge you'll keep the overall "cruft" low.
+
+
+* * *
+
+
+## Notes on Developer effectiveness:
+
+Please, take the time to read the following [great article :link:](https://martinfowler.com/articles/developer-effectiveness.html) about maximizing developer effectiveness.
+
+This is just an extracted example:
+
+> ### A developer's day in a **highly effective** environment
+>
+> The developer:
+>
+> - Checks the team project management tool and then attends standup where she is clear about what she has to work on.
+> - Notes that the development environment has been automatically updated with libraries matching development and production, and the CI/CD pipelines are green.
+> - Pulls down the latest code, makes an incremental code change that is quickly validated by deploying to a local environment and by running unit tests.
+> - Depends on another team’s business capabilities for her feature. She is able to find documentation and the API spec through a developer portal. She still has some queries, so she jumps into the team’s Slack room and quickly gets some help from another developer who is doing support.
+> - Focuses on her task for a few hours without any interruptions.
+> - Takes a break, gets coffee, takes a walk, plays some ping pong with colleagues.
+> - Commits the code change, which then passes through a number of automated checks before being deployed to production.
+> - Releases the change gradually to users in production, while monitoring business and operational metrics.
+>
+> _The developer is able to make incremental progress in a day, and goes home happy._
+>
+> ### A developer's day in a **low effective** environment
+>
+> The developer:
+>
+> - Starts the day having to deal immediately with a number of alerts for problems in production.
+> - Checks a number of logging and monitoring systems to find the error report as there are no aggregated logs across systems.
+> - Works with operations on the phone and determines that the alerts are false positives.
+> - Has to wait for a response from architecture, security and governance groups for a previous feature she had completed.
+> - Has a day broken up with many meetings, many of which are status meetings
+> - Notes that a previous feature has been approved by reviewers, she moves it into another branch that kicks off a long nightly E2E test suite that is almost always red, managed by a siloed QA team.
+> - Depends on another team's API, but she cannot find current documentation. So instead she talks to a project manager on the other team, trying to get a query. The ticket to find an answer will take a few days, so this is blocking her current task.
+>
+> _We could go on. But ultimately the developer doesn’t achieve much, leaves frustrated and unmotivated._
+
+If you relate to this even a bit, you'll get the point.

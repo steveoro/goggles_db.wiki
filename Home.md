@@ -1,4 +1,4 @@
-:arrow_right: _Note: this WiKi refers to framework versions **v7+** and above_ :arrow_left:
+:arrow_right: _Note: this WiKi refers to framework versions **v7+** and above_
 
 # Index
 
@@ -19,7 +19,8 @@ Legacy apps:
 
 - [generic Dev environment setup](HOWTO-dev-generic_dev_environment)
 - [RVM](HOWTO-dev-RVM)
-- [install & configure Guard & Spring or Zeus](HOWTO-dev-Guard_Zeus_Spring) _(for Rails versions <5.1)_
+- [Rbenv](HOWTO-dev-Rbenv), alternative to RVM
+- [install & configure Guard & Spring or Zeus](HOWTO-dev-Guard_Zeus_Spring)
 - [Git usage and references](HOWTO-dev-git)
 - [Git LFS: how to manage large files with Git](HOWTO-dev-git_lfs)
 
@@ -38,7 +39,7 @@ Legacy apps:
 
 ### Goggles-specific
 
-- [Goggles projects credentials: management and creation](HOWTO-dev-Goggles_credentials)
+- [Goggles credentials: management and creation](HOWTO-dev-Goggles_credentials)
 
 
 ### Docker
@@ -62,16 +63,16 @@ Legacy apps:
 
 
 
-## SysOps/DevOps HOW-TOs:
+## DevOps HOW-TOs:
 
-- [Crontab setup](HOWTO-sysops-crontab)
-- [SSH keys setup](HOWTO-sysops-ssh_keys)
-- [GPG keys setup](HOWTO-sysops-gpg_keys)
-- [Log analysis](HOWTO-sysops-log_analysis)
-- [SSL certificate setup](HOWTO-sysops-SSL_server_setup)
+- [Crontab setup](HOWTO-devops-crontab)
+- [SSH keys setup](HOWTO-devops-ssh_keys)
+- [SSL certificate setup](HOWTO-devops-SSL_server_setup)
+- [Logging & monitoring](HOWTO-devops-logging_and_monitoring) :construction:
 
 
 
 ## Misc / additional topics:
 
-- [NVM, NodeJS & YARN install & setup](HOWTO-sysops-install_setup_NVM_Node_YARN)
+- [nvm & NodeJS setup](HOWTO-dev-misc-node_setup)
+- [yarn setup](HOWTO-dev-misc-yarn_setup)

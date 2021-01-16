@@ -40,6 +40,8 @@ Giving the 2 or 3 files stored locally before the deploy, our `deploy:setup` Cap
 - [How to install Apache2 certificates](https://www.ssl247.it/kb/ssl-certificates/install)
 
 
+* * *
+
 
 ## Setup for a semi-automatic certificate from "Let's Encrypt":
 
@@ -83,6 +85,8 @@ Apache to pick up the changes. If the automated renewal process ever fails, Letâ
 message to the email you specified, warning you when your certificate is about to expire.
 
 
+* * *
+
 
 ## Scripted/manual setup for a 3rd-party certificate from a Cert.Authority:
 
@@ -98,17 +102,16 @@ allegedly the CSR Certificate request file to send to the SSL cert provider shou
 
 Generate the private key at 2048 bit for the remote server by typing:
 
-    $ root@master-goggles:/etc/apache2/cert# openssl genrsa -out ./master-goggles.org.key 2048
-    Generating RSA private key, 2048 bit long modulus
-    ...+++
-    ...........................................................................................................................................................................+++
-    e is 65537 (0x10001)
+```bash
+$ root@master-goggles:/etc/apache2/cert> openssl genrsa -out ./master-goggles.org.key 2048
+Generating RSA private key, 2048 bit long modulus
+[...snip...]
 
-
-    $ root@master-goggles:/etc/apache2/cert# cat master-goggles.org.key
-    -----BEGIN RSA PRIVATE KEY-----
-        [...snip...]
-    -----END RSA PRIVATE KEY-----
+$ root@master-goggles:/etc/apache2/cert> cat master-goggles.org.key
+-----BEGIN RSA PRIVATE KEY-----
+    [...snip...]
+-----END RSA PRIVATE KEY-----
+```
 
 
 
@@ -116,58 +119,55 @@ Generate the private key at 2048 bit for the remote server by typing:
 
 Generate a CSR certificate request by typing:
 
-    $ root@master-goggles:/etc/apache2/cert# openssl req -new -sha256 -key ./master-goggles.org.key -out ./master-goggles.org.csr
-    You are about to be asked to enter information that will be incorporated
-    into your certificate request.
-    What you are about to enter is what is called a Distinguished Name or a DN.
-    There are quite a few fields but you can leave some blank
-    For some fields there will be a default value,
-    If you enter '.', the field will be left blank.
-    -----
-    Country Name (2 letter code) [AU]:IT
-    State or Province Name (full name) [Some-State]:Modena
-    Locality Name (eg, city) []:Modena
-    Organization Name (eg, company) [Internet Widgits Pty Ltd]:FASAR Software
-    Organizational Unit Name (eg, section) []:
-    Common Name (e.g. server FQDN or YOUR name) []:www.master-goggles.org
-    Email Address []:info@master-goggles.org
+```bash
+$ root@master-goggles:/etc/apache2/cert> openssl req -new -sha256 -key ./master-goggles.org.key -out ./master-goggles.org.csr
 
-    Please enter the following 'extra' attributes
-    to be sent with your certificate request
-    A challenge password []:
-    An optional company name []:
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [AU]:IT
+State or Province Name (full name) [Some-State]:Modena
+Locality Name (eg, city) []:Modena
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:FASAR Software
+Organizational Unit Name (eg, section) []:
+Common Name (e.g. server FQDN or YOUR name) []:www.master-goggles.org
+Email Address []:info@master-goggles.org
 
+Please enter the following 'extra' attributes
+to be sent with your certificate request
+A challenge password []:
+An optional company name []:
 
-    $ root@master-goggles:/etc/apache2/cert# cat master-goggles.org.csr
-    -----BEGIN CERTIFICATE REQUEST-----
-    MIIC7jCCAdYCAQAwgYkxCzAJBgNVBAYTAklUMQ8wDQYDVQQIDAZNb2RlbmExDzAN
-        [...snip...]
-    tsLJ3S21xfXVVc6rAhRV+mb15LttxQZMI8pxM5E+M5XCwg==
-    -----END CERTIFICATE REQUEST-----
-
+$ root@master-goggles:/etc/apache2/cert> cat master-goggles.org.csr
+-----BEGIN CERTIFICATE REQUEST-----
+MIIC7jCCAdYCAQAwgYkxCzAJBgNVBAYTAklUMQ8wDQYDVQQIDAZNb2RlbmExDzAN
+    [...snip...]
+tsLJ3S21xfXVVc6rAhRV+mb15LttxQZMI8pxM5E+M5XCwg==
+-----END CERTIFICATE REQUEST-----
+```
 
 
 #### CSR Certificate verification
 
 Perform a verification of the generated CSR certificate by typing:
 
-    $ root@master-goggles:/etc/apache2/cert# openssl req -noout -text -in ./master-goggles.org.csr
-    Certificate Request:
-        Data:
-            Version: 0 (0x0)
-            Subject: [...snip...], CN=www.master-goggles.org/emailAddress=info@master-goggles.org
-            Subject Public Key Info:
-                Public Key Algorithm: rsaEncryption
-                    Public-Key: (2048 bit)
-                    Modulus:
-        [...snip...]
-                        1d:37
-                    Exponent: 65537 (0x10001)
-            Attributes:
-                unstructuredName         :unable to print attribute
-        Signature Algorithm: sha256WithRSAEncryption
-        [...snip...]
-             33:95:c2:c2
+```bash
+$ root@master-goggles:/etc/apache2/cert> openssl req -noout -text -in ./master-goggles.org.csr
+
+Certificate Request:
+    Data:
+        Version: 0 (0x0)
+        Subject: [...snip...], CN=www.master-goggles.org/emailAddress=info@master-goggles.org
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+    [...snip...]
+```
 
 
 
@@ -175,10 +175,12 @@ Perform a verification of the generated CSR certificate by typing:
 
 As a backup strategy, copy the 2 certificates locally on the deploy workstation (assuming the local path exist and is correct) with a simple `scp`:
 
-_[Local]_
+_[**Local**]_
 
-    $ cd ~/projects/goggles.docs/.secrets_and_sensible_stuff/SSL_certs
-    $ scp root@<REMOTE_SERVER_IP>:/etc/apache2/cert/* .
+```bash
+$> cd ~/projects/goggles.docs/.secrets_and_sensible_stuff/SSL_certs
+$> scp root@<REMOTE_SERVER_IP>:/etc/apache2/cert/* .
+```
 
 Copy the contents of just the public CSR certificate request file and paste them in the form for the renewal request.
 Once the renewal or a new subscription has been obtained, copy the attached files in the same directory of the locally stored CSR & KEY file.
@@ -192,9 +194,12 @@ The Capistrano `deploy:setup` should be configured to take care of all the rest.
 
 Rebuild the Apache2 configuration with the dedicated Capistrano recipe:
 
-    $ ROLES=web cap production deploy:setup
+```bash
+$> ROLES=web cap production deploy:setup
+```
 
 This will recreate all the required setup files and directory structure on the remote server configured with the values contained inside the `config/deploy/production.rb` file (including the remote Apache2 configuration file).
+
 If the server port parameter inside the Capistrano configuration file is configured as "443", in addition to regenerate a new configuration, the script will:
 
 - set the proper parameters to point to the certificate files;
@@ -202,6 +207,7 @@ If the server port parameter inside the Capistrano configuration file is configu
 - install any missing certificate by upload any missing file from the local path specified in the Capistrano configuration file to the desired remote directory.
 
 In case of errors, check the values inside the "production.rb" script to verify the validity of any pathnames.
+
 (Since a lot of stuff is accessed & pre-configured locally, the deploy configuration should be customized for each workstation that has to deploy to the remote server.)
 
 
@@ -209,32 +215,37 @@ In case of errors, check the values inside the "production.rb" script to verify 
 
 Make sure the Apache `autoindex` module is disabled, or HTTP traffic will show in plain sight the contents of the site:
 
-    $ a2dismod autoindex
+```bash
+$> a2dismod autoindex
+```
 
 Make sure there an Apache2 section for permanent redirect in its configuration, to redirect all insecure traffic to the secured 443 port:
 (This is also currently added automatically by the Capistrano recipe.)
 
------8<----- [vi /etc/apache2/enabled-sites/master-goggles.conf]
+-----8<----- [`vi /etc/apache2/enabled-sites/master-goggles.conf`]
+```bash
+# [...]
+
+<VirtualHost *:80>
+    ServerName www.master-goggles.org
+    Redirect permanent / https://www.master-goggles.org/
+    </VirtualHost>
 
     # [...]
-
-    <VirtualHost *:80>
-        ServerName www.master-goggles.org
-        Redirect permanent / https://www.master-goggles.org/
-     </VirtualHost>
-
-     # [...]
-
+```
 -----8<-----
 
 When editing the configuration by hand, test validate its syntax with:
 
-    $ apachectl configtest
-
+```bash
+$> apachectl configtest
+```
 
 If everything is ok, restart Apache service to switch to the newly generated configuration:
 
-    $ service apache2 restart
+```bash
+$> service apache2 restart
+```
 
 In case of errors, check both the error log files (web server & app server):
 - Apache2: typically, `$ tail /var/log/apache2/error.log -n 50`

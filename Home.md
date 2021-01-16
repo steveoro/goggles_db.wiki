@@ -1,4 +1,4 @@
-:arrow_right: _Note: this WiKi refers to framework versions **v7+** and above_
+_Note: :arrow_right: this WiKi refers to framework versions **v7+** and above_
 
 # Index
 
@@ -56,11 +56,16 @@ Legacy apps:
 ### Maintenance:
 
 - _Main client web-app_
-    - [Maintenance mode toggle](HOWTO-maintenance)
+    - [Maintenance mode toggle](HOWTO-devops-maintenance) *OUTDATED* :construction:
 
-- _(Add additional topics here)_
-    - Topic 1 ...
+- _API service_
+    - :construction:
 
+- _Data-import service_
+    - :construction:
+
+- _Admin service_
+    - :construction:
 
 
 ## DevOps HOW-TOs:
@@ -68,7 +73,8 @@ Legacy apps:
 - [Crontab setup](HOWTO-devops-crontab)
 - [SSH keys setup](HOWTO-devops-ssh_keys)
 - [SSL certificate setup](HOWTO-devops-SSL_server_setup)
-- [Logging & monitoring](HOWTO-devops-logging_and_monitoring) :construction:
+- [Semi-manual or in-depth log analysis](HOWTO-devops-log_analysis)
+- [Generic Logging & monitoring](HOWTO-devops-logging_and_monitoring) :construction:
 
 
 

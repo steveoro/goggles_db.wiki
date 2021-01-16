@@ -25,7 +25,7 @@ Auto-testing is important as much as you code versioning system: we prefer RSpec
 
 - Focus on one use-case at a time, and try to describe it thoroughly. (See the various references above on how to write better specs.)
 
-- _Always_ code with _a background running_ `guard` in a console as delineated in [Guard & Zeus/Spring setup and usage](HOWTO-dev-Guard_and_Zeus), so that _**the code gets tested as soon as you write and save it**_.
+- _Always_ code with _a background running_ `guard` in a console as delineated in [Guard & Zeus/Spring setup and usage](HOWTO-dev-Guard_Zeus_Spring), so that _**the code gets tested as soon as you write and save it**_.
 
 - Remember to do a `git pull` before starting a new coding session, in case someone else wrote additional branches or pull requests. "Just to stay in the loop."
 

@@ -25,7 +25,7 @@ To have a fully configured development machine you'll need:
 
 2. Choose a Ruby Version manager, [Rbenv](HOWTO-dev-Rbenv) or [RVM](HOWTO-dev-RVM), in order to be able to handle different Ruby environment or bundles. RVM allows a clean slate between multiple projects, allowing separated bundles for each project, while Rbenv is a lighter solution that acts only on environment variables. Your truly _recommends **RVM**_ over any other choice due to its great versatility.
 
-3. Install [Guard & an environment pre-loader, like Zeus or Spring](HOWTO-dev-Guard_and_Zeus). Environment preloaders allow you to quickly run multiple console commands or spec tests, without a full application reload each time. For local Continuous-Integration setups, this is a must.
+3. Install [Guard & an environment pre-loader, like Zeus or Spring](HOWTO-dev-Guard_Zeus_Spring). Environment preloaders allow you to quickly run multiple console commands or spec tests, without a full application reload each time. For local Continuous-Integration setups, this is a must.
 
 4. Check-out/clone the repo for each project. Open a console in a parent dir (e.g. `projects`) that will hold all the required projects, and type: `git clone <REPO_URL>`
 

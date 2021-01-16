@@ -19,7 +19,7 @@ Legacy apps:
 
 - [generic Dev environment setup](HOWTO-dev-generic_dev_environment)
 - [RVM](HOWTO-dev-RVM)
-- [install & configure Guard & Spring or Zeus](HOWTO-dev-Guard_and_Zeus) _(for Rails versions <5.1)_
+- [install & configure Guard & Spring or Zeus](HOWTO-dev-Guard_Zeus_Spring) _(for Rails versions <5.1)_
 - [Git usage and references](HOWTO-dev-git)
 - [Git LFS: how to manage large files with Git](HOWTO-dev-git_lfs)
 

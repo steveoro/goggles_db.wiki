@@ -1,46 +1,65 @@
-## HOWTO: Toggle MAINTENANCE Mode on the remote server:
+# HOWTO: MAINTENANCE Mode toggle
 
-Maintenance mode toggled this way will simply re-direct all traffic to a single
-view displaying an 'end_date' message for the users about the allegedly supposed
-end of the maintenance mode.
+"Maintenance mode" affects a single environment linked to an instance of GogglesDb and can be toggled directly from a Rails console with:
 
-Maintenance mode is NOT toggled off by default. The message is only for information
-purposes.
+```ruby
+> GogglesDb::AppParameter.maintenance = true
+```
 
+Maintenance mode toggled this way will simply re-direct any UI or front-end request to a single view displaying an 'end_date' message for the maintenance to end.
 
-### Maintenance mode **ON**, with NO end_date:
-
-This toggles on maintenance mode, with the default 2h end_date message:
-(See lib/tasks/local_deploy, build:maintenance)
-
-    > ROLES=app cap ocean remote:maintenance_on
+Maintenance mode is NOT toggled off by default when the time & date are reached, the message is just there for user information.
 
 
-### (Manual) Maintenance mode **ON**, with custom end_date:
+## Toggling Maintenance using the rake task:
 
-This toggles on maintenance mode, with a custom end_date message:
+:construction:
 
-    > ROLES=app cap ocean remote:rake
-    _(wait for console prompt)_
+_**WHAT FOLLOWS IS OUTDATED**_
 
-    > RAILS_ENV=production build:maintenance end_date="2015-03-26 08:00"
-
-
-                            --- O ---
+_(See `lib/tasks/local_deploy.rb`, `#build:maintenance`)_
 
 
-### Maintenance mode **OFF**:
+### (Manual) Maintenance mode **ON**:
 
-This toggles off maintenance mode:
+Toggle maintenance mode using a default +2h `end_date` message:
 
-    > ROLES=app cap ocean remote:maintenance_off
+```bash
+$> ROLES=app cap ocean remote:maintenance_on
+```
+
+Toggle maintenance mode with a custom `end_date` message:
+
+```bash
+$> ROLES=app cap ocean remote:rake
+```
+
+_(wait for console prompt)_
+
+```bash
+> RAILS_ENV=production build:maintenance end_date="2015-03-26 08:00"
+```
+
+
+* * *
 
 
 ### (Manual) Maintenance mode **OFF**:
 
-This, also, toggles off maintenance mode:
+Un-toggle maintenance mode:
 
-    > ROLES=app cap ocean remote:rake
-    _(wait for console prompt)_
+```bash
+$> ROLES=app cap ocean remote:maintenance_off
+```
 
-    > RAILS_ENV=production build:maintenance mode=0
+Alternatively:
+
+```bash
+$> ROLES=app cap ocean remote:rake
+```
+
+_(wait for console prompt)_
+
+```bash
+> RAILS_ENV=production build:maintenance mode=0
+```

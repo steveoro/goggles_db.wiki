@@ -2,11 +2,16 @@ _Note: :arrow_right: this WiKi refers to framework versions **v7+** and above_
 
 # Index
 
+- [Birds-eye view of the framework](#) :construction:
+- [DB main entities and structure](#) :construction:
+
+
 Goggles framework Wiki components:
 - [DB engine README](https://github.com/steveoro/goggles_db#readme)
 - [API app README](https://github.com/steveoro/goggles_api#readme)
-- [Main app README](#) :construction:
+- [Main app README](https://github.com/steveoro/goggles_main#readme) :construction:
 - [Admin app README](#) :construction:
+- [Chrono app README](#) :construction:
 - [Import app README](#) :construction:
 
 Legacy apps:
@@ -23,6 +28,7 @@ Legacy apps:
 - [install & configure Guard & Spring or Zeus](HOWTO-dev-Guard_Zeus_Spring)
 - [Git usage and references](HOWTO-dev-git)
 - [Git LFS: how to manage large files with Git](HOWTO-dev-git_lfs)
+- [Bundle & gemset update](HOWTO-dev-bundle_and_gemset_update)
 
 
 ### Best-practices
@@ -40,6 +46,7 @@ Legacy apps:
 ### Goggles-specific
 
 - [Goggles credentials: management and creation](HOWTO-dev-Goggles_credentials)
+- [Code coverage & build setup](HOWTO-dev-code_coverage_setup)
 
 
 ### Docker
@@ -74,7 +81,7 @@ Legacy apps:
 - [SSH keys setup](HOWTO-devops-ssh_keys)
 - [SSL certificate setup](HOWTO-devops-SSL_server_setup)
 - [Semi-manual or in-depth log analysis](HOWTO-devops-log_analysis)
-- [Generic Logging & monitoring](HOWTO-devops-logging_and_monitoring) :construction:
+- [Generic Logging & monitoring](HOWTO-devops-logging_and_monitoring) WIP :construction:
 
 
 

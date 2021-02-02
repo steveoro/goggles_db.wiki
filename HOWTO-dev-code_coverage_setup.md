@@ -7,9 +7,9 @@
 
 Each sub-project includes several builds configurations, depending on scope and target; each build is composed of different steps, the majority of which start automatically as soon as the changes are pushed back to the repository.
 
-Some additional or redundant build checks can be run on localhost, such as most of the linters used, the documentation scans by [Inch](https://github.com/rrrene/inch) or the static license scan result from [FOSSA](https://docs.fossa.com/docs).
+Some additional or redundant build checks can be run from localhost or invoked manually, such as most of the linters used, the documentation scans by [Inch](https://github.com/rrrene/inch) or the license scan results from [FOSSA](https://docs.fossa.com/docs).
 
-Regarding code linters & documentation scans, each project as a dedicated Guardfile that should take care of everything else the automated builds on code push do not.
+Regarding code linters & documentation scans, each project as a dedicated `Guardfile` that should take care of everything else the builds occurring on code push do not.
 
 (So, do keep a running `guard` in the background while you code.)
 
@@ -118,4 +118,4 @@ At the end of the test run, push the code coverage specifying both the format & 
 $> cc-test-reporter format-coverage -t simplecov
 $> cc-test-reporter upload-coverage -r <YOUR_CODECLIMATE_REPO_TOKEN>
 ```
-Steve has a convenient `send_coverage.sh` Bash script that updates the coverage from localhost for any project: ask him one copy, in case you are interested.
+Steve has a convenient `send_coverage.sh` Bash script that updates the coverage from localhost for any project. Ask him one copy, in case you are interested.

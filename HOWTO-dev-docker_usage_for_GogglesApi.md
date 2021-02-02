@@ -70,11 +70,17 @@ Each configuration is mounting:
 
 | localhost | container |
 | --------- | --------- |
-| `db_data` volume _(can be set at runtime)_ | _(DB)_ `/var/lib/mysql` |
+| `db_data` volume _(see below)_ | _(DB)_ `/var/lib/mysql` |
+| `gem_cache` volume | _(app) not currently used by `goggles_api`_ |
+| `node_modules` volume | _(app) not currently used by `goggles_api`_ |
 | `~/Projects/goggles_api/db/dump` | _(app)_ `/app/db/dump` |
 | `~/Projects/goggles_api/config/master.key` | _(app)_ `/app/config/master.key` |
 
-Make sure you have set and mapped all of the above on localhost or the composed service will fail to start or work as expected.
+Make sure the explicit paths above correspond to valid files and folders on localhost or the composed service will fail to start or work as expected.
+
+Each named volume (for example, `db_data`) with be mapped to a local subfolder stored under the `volumes` directory of your docker installation (typically, `/var/lib/docker/volumes/`) and separated by service name & volume name (resulting in something like `/var/lib/docker/volumes/goggles_api_db_data/_data`).
+
+Details can be inspected with a simple `docker inspect <CONTAINER_NAME>`.
 
 
 

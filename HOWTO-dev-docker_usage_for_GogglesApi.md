@@ -10,20 +10,96 @@
 This guide assumes Docker is already installed & running.
 
 
+## Getting started: setup and usage as a composed Docker service
+
+Using `docker-compose` is way more easier than linking individual containers among themselves, although not as versatile.
+
+Most of the `docker-compose` sub-commands are a mirror copy of their Docker counter part, such as `build`, `logs`, `stop`, `exec`, `ps`, `images` and many more. `help` will list available commands.
+
+Note the difference between `stop`, which shuts down the services, while `down` also removes all created containers & networks, and allows to remove also images and volumes with additional parameters.
+
+`up` will build any missing container the resulting service may need and reuse any containers already created by a successful build but bound to the same service (a same-named container used & built by another service configuration will create conflicts - see below).
+
+GogglesAPI has 3 different `docker-compose.yml` configuration files that take care of binding together the containers: 1 for each supported running environment, using an explicit extension.
+
+Each docker-compose file in turn uses a specific Dockerfile with a similar explicit extension (minus the `.yml` part) just for specifying all the steps needed to create the `app` container alone (the DB container is based on a pretty standard MySQL/MariaDB image).
+
+Each app container has dedicated names and refers to bespoke DB containers, which, in turn may access different serialized DB data, depending on the running environment or the external volume mounts defined in the configuration.
+
+| docker-compose extension | Rails environment | DB name | DB container | App container | Pub. port |
+| --- | --- | --- | --- | --- | --- |
+| `.dev.yml` | `development` | `goggles_development` | `goggles-db.dev` | `goggles-api.dev` | `8080` |
+| `.prod.yml` | `production` | `goggles` | `goggles-db.prod` | `goggles-api.prod` | `8080` |
+| `.staging.yml` | `staging` | `goggles` | `goggles-db.staging` | `goggles-api.staging` | `8080` |
+
+Currently `production` configuration is the only one that leaves SSL enforced (ON); `staging` disables it.
+
+Each configuration is mounting:
+
+| localhost | container |
+| --------- | --------- |
+| `db_data` volume _(can be set at runtime)_ | _(DB)_ `/var/lib/mysql` |
+| `~/Projects/goggles_api/db/dump` | _(app)_ `/app/db/dump` |
+| `~/Projects/goggles_api/config/master.key` | _(app)_ `/app/config/master.key` |
+
+Make sure you have set and mapped all of the above on localhost or the composed service will fail to start or work as expected.
+
+
+
+#### **1**. Bring up the composed service (app + DB)
+
+To run any configuration, choosing for instance the `dev` one, use:
+
+```bash
+$> docker-compose -f docker-compose.dev.yml up
+```
+
+This will run the composed service in the foreground and bind the services to the containers. A simple CTRL-C will stop the service.
+
+If the DB container for the test environment still needs to be created or it's new, the database will either be newly created and empty or even missing at all.
+
+In case the `goggles-db.dev` service has been previously created by another build setup, the `up` will fail just before recreating the DB service because the name will result as already taken by another container.
+
+In this case, just remove the offending container:
+
+```bash
+$> docker ps -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                   PORTS               NAMES
+6a15cf082761        mariadb:latest      "docker-entrypoint.s…"   2 weeks ago         Exited (0) 2 weeks ago                       goggles-db.dev
+$> docker rm 6a15cf082761
+```
+
+In case you need to force the rebuilding of the composed service, just add the --build parameter:
+
+```bash
+$> docker-compose -f docker-compose.dev.yml up --build
+```
+
+
+#### **2**. Make sure a DB dump is available
+
+Each docker-compose file mounts the explicit `db/dump` app folder as a volume inside the container.
+
+Obtain a `test.sql.bz2` dump from `goggles_db` (stored under `spec/dummy/db/dump`) and copy it to your local `<PROJECT_ROOT>/db/dump`, so that the container will be able to read it.
+
+
+#### **3**. Execute `db:rebuild` on the container
+
+Open another console and run:
+
+```bash
+$> docker exec -it goggles-api.dev sh -c 'bundle exec rails db:rebuild from=test to=development'
+```
+
+Then, move to the console of the running service, stop it with CTRL-C and restart it, so that it may clear any caching and reload correctly with a full accessible database.
+
+Bring up the composed service again and test it with something like [this (Wiki)](https://github.com/steveoro/goggles_db/wiki/HOWTO-dev-docker_usage_for_GogglesApi#test-the-api-service-with-curl).
+
+
 * * *
 
 
-## Setup as individual Docker containers
-
-Beside its "normal" installation as a Rails application, the repository contains a `Dockerfile` for configuring app deployment and usage as a Docker container. This relies on another separated container for the database which can be created with the steps that follow.
-
-Instead of a full-blown MySQL/MariaDB installation on localhost, it's also possible to use the DB container for the cloned repository like the containerized version of the app.
-
-See also ["Setup as a composed Docker service"](#Setup_as_a_composed_Docker_service) below for a more automated approach of both containers.
-
-
-
-### Docker CLI login:
+## Docker CLI login
 
 In order to push & pull _unlimited_ image tags from the Docker Registry you'll need to be logged-in, because the Docker Registry currently limits the number of anonymous image pulls that can be done during a certain time span.
 
@@ -98,11 +174,23 @@ Ref.:
 * * *
 
 
-### Additional note regarding DB container usage versus using a native DB installation:
+## Setup as individual Docker containers
 
-At the risk of stating the obvious, using a containerized Client Database referring to a DB which has the same name as an already existing database on localhost (i.e. another DB previously created by a native installation of the same client on localhost) _is not the same thing_: these 2 clients can coexist but _they refer to different data files_.
+Beside its "normal" installation as a Rails application or its usage as a _composed service_ (made binding together 1 app container + 1 DB container), the repository includes the necessary `Dockerfile`s for setting up and building the app container by itself.
+The same can be achieved for the DB container just by using a standard MySQL/MariaDB base image for building it standalone.
 
-The DB container needs to serialize its data on localhost (because, basically, containers are meant to be stateless): this is why it needs an external data folder mounted as a data volume to store the data.
+So, instead of a full-blown MySQL/MariaDB installation on localhost, you'd use the just the DB container together with the repository cloned on localhost and acting instead of the containerized app, just by editing the current environment's `database.yml` and make it access the ports for the DB running inside the container.
+
+In conclusion, using the individual containers for experimenting or testing is definitely feasible, albeit that may result a bit cumbersome if you're new to Docker.
+
+Read on the next chapter for step-by-step instructions.
+
+
+### Additional note regarding DB container usage versus using a native DB installation
+
+At the risk of stating the obvious, using a containerized Client Database referring to a DB which has the same name as an already existing database on localhost (i.e. another database previously created by a native installation of the same client on localhost) _is not the same thing_: these 2 clients can coexist but _they refer to different data files_.
+
+The DB container _needs to serialize its data_ on localhost (because, basically, containers are meant to be stateless): this is why it needs an external data folder mounted as a data volume to store the data.
 
 The DB container will refer to a completely different physical database (and also listening on different ports from the ones used by the other localhost DB running concurrently), storing its file inside a different (localhost) folder.
 
@@ -112,9 +200,11 @@ For this reason, remember that the first time the container is built it needs to
 * * *
 
 
-## DB container usage (MySql/MariaDB):
+## DB container setup & usage (_"low level"_ approach)
 
 Check any already existing local Docker images with `docker images`.
+
+Make sure you're logged into DockerHub with `docker login`.
 
 Download & pull the latest MySql/MariaDb container if it's missing. For MySQL:
 
@@ -141,18 +231,16 @@ $> docker run --name goggles-db -e MYSQL_DATABASE=goggles_development \
 
 Provided that you'll have to:
 
-- use your own `My-Super-Secret-Pwd` for the MySql/MariaDb `root` user;
+- use your own `My-Super-Secret-Pwd` for the MySql/MariaDb `root` user (can be anything you want);
 - use `goggles` or `goggles_development` as the actual database name, depending on the environment or purpose;
 - use something like `~/Projects/goggles_db.vol` as the local data volume to mount; don't forget to create the folder if missing: `mkdir ~/Projects/goggles_db.vol`;
-- the published port mapping `127.0.0.1:33060:3306` will bind port 3306 of the container to localhost's 33060. **(*)**
+- the published port mapping `127.0.0.1:33060:3306` will bind port `3306` of the container to your `localhost`'s `33060`. **(*)**
 
-For consistency & stability we'll stick with the current MariaDb version, tagged 10.3.25.
+**(*)** - _Note that the published entry port will be reachable by TCP with an IP:PORT mapping, while any other existing MySQL service already running on localhost will remain accessible though the usual socket PID file_. (So you can have both type of databases coexisting.)
 
-Create & run a new container from the base image with:
+For consistency & stability we'll stick with the current MariaDb version as of this writing, tagged 10.3.25.
 
 Eventually (as soon as you'll feel confident with the container setup) you'll want to add a `-d` parameter to the run statement before the image name for background/detached mode execution. (`docker run -d ...`)
-
-_Note that this **(*)** published entry port will be reachable by TCP with an IP:PORT mapping, while any other existing MySQL service already running on localhost will remain accessible though the usual socket PID file_. (So you can have both.)
 
 More precisely, the DB container can be reached **_from another container_** using its Docker network name (usually defined inside `docker-compose.yml`) and its _internal_ port (not the one published on localhost).
 
@@ -164,7 +252,6 @@ Check the running containers with:
 ```bash
 $> docker ps -a
 ```
-
 
 When in detached mode, you can check the console logs with a:
 
@@ -178,7 +265,6 @@ Stop the container with CTRL-C if running in foreground; or from another console
 $> docker stop goggles-db
 ```
 
-
 In case of need, remove old stopped containers with `docker rm CONTAINER_NAME_OR_ID` and their images with `docker rmi IMAGE_ID`.
 
 Existing stopped containers can be restarted easily:
@@ -188,26 +274,26 @@ $> docker start goggles-db
 ```
 
 
-### Connecting to the DB container with the MySQL client:
+### Connecting to the DB container with the MySQL client
 
-Two possibilities:
+Assuming the DB container is running, you have two possibilities:
 
-- Run the `mysql` client from within the **container** with an interactive shell:
+- Use the `mysql` client from _within_ the **container** with an interactive shell:
 
   ```bash
   $> docker exec -it goggles-db sh -c 'mysql --password="My-Super-Secret-Pwd" --database=goggles_development'
   ```
 
-- Run the `mysql` client from **localhost** (if the client is available) and then connect to the service container using the _IP protocol_ and the correct published port:
+- Use the `mysql` client from **`localhost`** (if the client is available) and then connect to the service container using the _IP protocol_ and the correct published port:
 
   ```bash
   $> mysql --host=0.0.0.0 --port=33060 --user=root --password="My-Super-Secret-Pwd" --database=goggles_development
   ```
 
 
-### Restoring the whole DB from existing backups:
+### Restoring the whole DB from existing backups
 
-The container serializes its DB on the mounted data volume. In order to restore its DB you'll need four basic steps:
+The container serializes its database on the mounted data volume on your workstation. In order to restore its DB you'll need four basic steps:
 
 1. get the DB dump in SQL format
 2. drop the existing DB when not empty
@@ -237,18 +323,17 @@ Drop & recreate from scratch the existing database choosing one method (either w
 - from **localhost** (pure SQL solution, valid if a mysql client is locally available), connect to the service container using the _IP protocol_ and the correct published port:
 
   ```bash
-  $> mysql --host=0.0.0.0 --port=33060 --user=root --password="My-Super-Secret-Pwd" \
+  $> mysql --host=0.0.0.0 --port=33060 --user=root \
+           --password="My-Super-Secret-Pwd" \
            --execute="drop database if exists goggles_development; create database goggles_development;"
   ```
 
 
 #### Step 4:
 
-Execute the script (again, choose your favorite method):
-
 If your SQL backup file refers to a single DB (no multiple DB backups) and includes a `USE DATABASE <db_name>` statement somewhere at the beginning, you'll need to remove that to have a truly DB-independent script (or the following `--database=` parameter won't have any effect).
 
-Run the SQL script to restore the structure & data...
+Run the SQL script to restore the structure & data (choose your preferred way):
 
 - From within the **container**:
   Create first a _symlink_ to be used by the container to reach the extracted SQL dump file into the mounted data directory with `sudo ln goggles-backup.sql ~/Projects/goggles_db.vol/goggles-backup.sql`.
@@ -258,7 +343,7 @@ Run the SQL script to restore the structure & data...
   $> docker exec -it goggles-db sh -c 'mysql --user=root --password="My-Super-Secret-Pwd" --database=goggles_development < /var/lib/mysql/goggles-backup.sql'
   ```
 
-- From **localhost** (assuming you can run a `mysql` client from the folder where you expanded the dump file):
+- From **`localhost`** (assuming you can run a `mysql` client from the folder where you expanded the dump file):
 
   ```bash
   $> mysql --host=0.0.0.0 --port=33060 --database=goggles_development --user=root \
@@ -286,7 +371,7 @@ Remember to delete the uncompressed dump in the current folder (and its _symlink
 
 ### Creating new DB backup dumps:
 
-Two possibilities to choose among:
+Two possibilities you can choose among:
 
 - from within the **container**:
 
@@ -294,7 +379,7 @@ Two possibilities to choose among:
   $> docker exec -it goggles-db sh -c 'mysqldump --user=root --password="My-Super-Secret-Pwd" -l --triggers --routines -i --skip-extended-insert --no-autocommit --single-transaction goggles_development' | bzip2 -c > goggles_development-backup.sql.bz2
   ```
 
-- from **localhost** (if available):
+- from **`localhost`** (if `mysqldump` is available):
 
   ```bash
   $> mysqldump --host=0.0.0.0 --port=33060 --user=root --password="My-Super-Secret-Pwd" \
@@ -309,26 +394,34 @@ If the first method fails (or it halts at the beginning of the dump, as if the D
 $ docker exec -it goggles-db sh -c 'mysqldump --user=root --password="My-Super-Secret-Pwd" -l --triggers --routines -i --skip-extended-insert --no-autocommit --single-transaction goggles_development --all-databases' | bzip2 -c > all_dbs-backup.sql.bz2
 ```
 
-Unfortunately, a multi-DB backup created this way cannot be used with the procedure shown in "Restoring the whole DB from existing backups".
+Unfortunately, a multi-DB backup created this way cannot be used easily with the procedure shown in "Restoring the whole DB from existing backups", but it works if you just need to backup your data.
 
 
 * * *
 
 
-## API container:
+## API container setup & usage (_"low level"_ approach)
 
-While the DB container is a pretty standard MySQL/MariaDB container using a mounted external data volume, the main app container is custom built and supports different environments.
+As we've seen, while the DB container is a pretty standard MySQL/MariaDB container using a mounted external data volume, the main app container is custom built and supports different environments.
 
-Dedicated _development_ & _production_ images are available [here](https://hub.docker.com/r/steveoro/goggles-api/tags), each one tagged by environment and version. The `latest` tag is used just for _production_.
+Already-built images, dedicated to _development_, _staging_  & _production_ are already available on [DockerHub](https://hub.docker.com/r/steveoro/goggles-api/tags), each one tagged by environment and version. So you may pull any of those in case you don't want to rebuild the image locally.
 
-Naming/Tag format: "[REPO_NAME]:[TAG_NAME]".
+The `latest` tag is used just for _production_. The naming/tag format is "[`<REPO_NAME>`]:[`<TAG_NAME>`]".
 
-Existing images are be pulled automatically from the DockerHub registry each time you run a `docker-compose up` if the image for the app container is missing.
+Existing pre-built images are be pulled automatically from the DockerHub registry if a local copy is not found each time you run a `docker-compose up` or explicitly do a `docker pull <IMAGE_NAME:TAG>`.
+
+Remember always to be logged-in on DockerHub (with `docker login`) otherwise your pull rate may encounter limits.
 
 The local container image(s) can be recreated from scratch each time you update the source code.
 
+Updating a remote image on the registry is a `push` (see more down below).
 
-### Build a new Docker tagged image before release:
+In each case, you'll need to specify the "full path" (`<DOCKERHUB_USERNAME>/<IMAGE_NAME>:<TAG>`) to the actual image you want to `build`, `pull` or `push` so that the referenced image object can be uniquely identified. This "full path name" binds your local image(s) to the actual Docker repository.
+
+(You may use hexadecimal UIDs for referring to local images or local containers, but that won't obviously correspond to anything at all on DockerHub).
+
+
+### Build a new Docker tagged image to test it before release
 
 _(Note: this procedure assumes you are about to test locally a new minor or major release and differs from committing changes bit-by-bit for individual or ephimeral builds, when the software life cycle is definitely shorter.)_
 
@@ -349,23 +442,12 @@ To `build` a new tagged image giving it - for example - a "0.1.1" tag, run:
                   -f Dockerfile.prod .
   ```
 
-The specified Dockerfile will define the context and the environment for the build.
+The specified Dockerfile will define the _context_ and the _environment_ for the build.
 
 Make sure you have a valid `.env` file that includes the DB password (customize `.env.example` before).
 
-`docker-compose up` does the building automatically if any of the images specified in the docker compose file is missing.
 
-This is also the easiest way to run the API container:
-
-```bash
-$> docker-compose -f docker-compose.dev.yml up
-```
-
-Use the `--build` parameter to force the rebuilding of the service.
-
-
-
-### Create a new container ready for use:
+### Create a new app container ready for use
 
 The `create` command will set up a _new_ container configuration ahead of time, based on an existing image, so that it is ready to start when you need it.
 
@@ -411,8 +493,7 @@ Stopped (`stop`) containers can be restarted (`start`) or removed (`rm`). [`exec
 If a container is unnamed or cannot be referenced by service name, refer to them using their unique ID (`docker ps -a` shows them).
 
 
-
-### Connecting to the API container:
+### Connecting to the API container
 
 Once the service (`goggles-api.dev` for example) is running, you can:
 
@@ -434,10 +515,9 @@ Once the service (`goggles-api.dev` for example) is running, you can:
   ```
 
 
+### Test the API service with `curl`
 
-### Test the API service with `curl`:
-
-The API flow is obviously:
+The API usage flow is typically:
 
 1. Retrieve a valid JWT for the session, connecting with a User with valid credentials, plus a secret static token.
 
@@ -483,11 +563,11 @@ See [repository credentials: management and creation](https://github.com/steveor
 (Repeat step #2 for any other request.)
 
 
-### Updating the API container image:
+### Updating the API container image
 
 Upon each push to the CI build flow, the `latest` image gets automatically updated for any successful build.
 
-Other tagged images (`ENVIRONMENT-MAJOR.MINOR.BUILD`) will yield a rebuild only when a new source release is done on GitHub: the source repo becomes tagged with a `MAJOR.MINOR.BUILD` version code and a new `tarr`ed release becomes available.
+Other tagged images (`ENVIRONMENT-MAJOR.MINOR.BUILD`) will yield a rebuild only when a new source release is done on GitHub: the source repo becomes tagged with a `MAJOR.MINOR.BUILD` version code and a new `tar`red release becomes available.
 
 Be sure to log into DockerHub before any `pull` or `push` operation from the Docker repository.
 
@@ -508,35 +588,3 @@ $> docker push steveoro/goggles-api:tag_name
 
 
 * * *
-
-
-
-## Setup and usage as a composed Docker service
-
-Using `docker-compose` is way more easier than linking individual containers among themselves, although not as versatile.
-
-GogglesAPI has 3 different `docker-compose.yml` configuration files that take care of binding together the containers: 1 for each supported running environment, using an explicit extension.
-
-Each docker-compose file in turn uses a specific Dockerfile with a similar explicit extension (minus the `.yml` part).
-
-Each app container has dedicated names but refers to the same DB container, which will access different serialized DB depending on the running environment defined in the app container:
-
-| docker-compose extension | Rails environment | DB name | DB container | App container | Pub. port |
-| --- | --- | --- | --- | --- | --- |
-| `.dev.yml` | development | goggles_development | goggles-db | goggles-api.dev | 8080 |
-| `.prod.yml` | production | goggles | goggles-db | goggles-api.prod | 8080 |
-| `.staging.yml` | staging | goggles | goggles-db | goggles-api.staging | 8080 |
-
-Currently `production` configuration leaves SSL enforced (ON) while `staging` disables it.
-
-To run any configuration, for instance the `dev` one, use:
-
-```bash
-$> docker-compose -f docker-compose.dev.yml up
-```
-
-This will run the composed service in the foreground. A simple CTRL-C will stop the service.
-
-Most of the `docker-compose` sub-commands are a mirror copy of their Docker counter part, such as `build`, `logs`, `stop`, `exec`, `ps`, `images` and many more. `help` will list available commands.
-
-Note the difference between `stop`, which shuts down the services, while `down` also removes all created containers & networks, and allows to remove also images and volumes with additional parameters.

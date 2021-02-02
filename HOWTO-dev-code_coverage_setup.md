@@ -1,5 +1,10 @@
 # HOW-TO: code coverage & build setup
 
+## References
+
+- [CodeClimate.com docs: configuring test coverage](https://docs.codeclimate.com/docs/configuring-test-coverage)
+- [CodeCov.io docs](https://docs.codecov.io/docs)
+
 Each sub-project includes several builds configurations, depending on scope and target; each build is composed of different steps, the majority of which start automatically as soon as the changes are pushed back to the repository.
 
 Some additional or redundant build checks can be run on localhost, such as most of the linters used, the documentation scans by [Inch](https://github.com/rrrene/inch) or the static license scan result from [FOSSA](https://docs.fossa.com/docs).

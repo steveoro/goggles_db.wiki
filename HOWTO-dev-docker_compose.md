@@ -39,7 +39,7 @@ version: '3.7'
 services:
   goggles-db:
     image: mariadb:latest
-    container_name: goggles-db
+    container_name: goggles-db.dev
     ports:
       - '33060:3306'
     env_file:
@@ -74,13 +74,16 @@ volumes:
 
 The example yaml is by itself pretty self-explanatory.
 
-Here we define 2 services: `goggles-db` & `app` which will be created and mounted on the same bridged network.
+Here we define 2 services:
+- `goggles-db`, running inside the `goggles-db.dev` container;
+- `app`, running inside the `goggles-api.dev` container; it'll be created and mounted on the same bridged network.
+
 Any container will then be able to refer to another one by its service name, which will act as a published name on the docker local network.
 
 
 ### `goggles-db` service
 
-The DB container has the same name as the service, relies on the standard `mariadb:latest` image for creation, and uses an external mounted data volume, `db_data`, which handles the serialization of the database and is declared at the end.
+The resulting container `goggles-db.dev` relies on the standard `mariadb:latest` image for creation. Uses an external mounted data volume, `db_data`, which handles the serialization of the database and is declared at the end.
 
 The data volume points to the `/var/lib/mysql` folder, which is the data folder for MySQL.
 

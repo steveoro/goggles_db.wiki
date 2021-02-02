@@ -54,10 +54,10 @@ Legacy apps:
 - Part 2: [setup & useful commands](HOWTO-dev-docker_setup)
 - Part 3: [docker-compose](HOWTO-dev-docker_compose)
 - [misc examples](HOWTO-dev-docker_examples)
-- [GogglesAPI: Docker usage](HOWTO-dev-docker_usage_for_GogglesApi): GogglesApi as reference implementation
-- [Goggles: Docker usage](#): WIP :construction:
+- [GogglesAPI: Docker usage](HOWTO-dev-docker_usage_for_GogglesApi): GogglesApi as reference implementation _(in-depth guide)_
+- [GogglesMain: Docker usage](#): WIP :construction:
 - [GogglesAdmin: Docker usage](#): WIP :construction:
-- [GogglesImport: Docker usage](#): WIP :construction:
+- [GogglesChrono: Docker usage](#): WIP :construction:
 
 
 ### Maintenance:

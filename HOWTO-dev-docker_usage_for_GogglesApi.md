@@ -7,7 +7,39 @@
 - [Install docker-compose on Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/how-to-install-docker-compose-on-ubuntu-18-04) by DigitalOcean
 - [Advanced Docker Compose configuration](https://runnable.com/docker/advanced-docker-compose-configuration)
 
-This guide assumes Docker is already installed & running.
+This guide assumes Docker already installed & running.
+
+
+- - -
+
+
+## Index
+
+- 1. [Getting started: setup and usage as a composed Docker service](#getting-started-setup-and-usage-as-a-composed-docker-service)
+  - 1.1. [Bring up the composed service (app + DB)](#1-bring-up-the-composed-service-app--db)
+  - 1.2. [Make sure a DB dump is available](#2-make-sure-a-db-dump-is-available)
+  - 1.3. [Execute db:rebuild on the container](#3-execute-dbrebuild-on-the-container)
+- 2. [Docker CLI login](#docker-cli-login)
+
+- 3. [Setup as individual Docker containers](#setup-as-individual-docker-containers)
+  - 3.1. [Additional note regarding DB container usage](#additional-note-regarding-db-container-usage-versus-using-a-native-db-installation)
+- 4. [**DB container** setup & usage ("low level" approach)
+](#db-container-setup--usage-low-level-approach)
+  - 4.1. [Connecting to the DB container with the MySQL client](#connecting-to-the-db-container-with-the-mysql-client)
+  - 4.2. [Restoring the whole DB from existing backups](#restoring-the-whole-db-from-existing-backups)
+    - 4.2.1. [Step 1](#step-1)
+    - 4.2.2. [Step 2 & 3](#step-2--3)
+    - 4.2.3. [Step 4](#step-4)
+  - 4.3. [Creating new DB backup dumps](#creating-new-db-backup-dumps)
+- 5. [**API container** setup & usage ("low level" approach)](#api-container-setup--usage-low-level-approach)
+  - 5.1. [Build a new Docker tagged image to test it before release](#build-a-new-docker-tagged-image-to-test-it-before-release)
+  - 5.2. [Create a new app container ready for use](#create-a-new-app-container-ready-for-use)
+  - 5.3. [Connecting to the API container](#connecting-to-the-api-container)
+  - 5.4. [Test the API service with curl](#test-the-api-service-with-curl)
+  - 5.5. [Updating the API container image](#updating-the-api-container-image)
+
+
+- - -
 
 
 ## Getting started: setup and usage as a composed Docker service

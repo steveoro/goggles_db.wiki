@@ -20,7 +20,9 @@ Legacy apps:
 
 
 
-## Dev HOW-TOs:
+## Dev HOW-TOs & tutorials:
+
+_(:link: = external links)_
 
 - [generic Dev environment setup](HOWTO-dev-generic_dev_environment)
 - [RVM](HOWTO-dev-RVM)
@@ -28,13 +30,30 @@ Legacy apps:
 - [install & configure Guard & Spring or Zeus](HOWTO-dev-Guard_Zeus_Spring)
 - [Git usage and references](HOWTO-dev-git)
 - [Git LFS: how to manage large files with Git](HOWTO-dev-git_lfs)
-- [Bundle & gemset update](HOWTO-dev-bundle_and_gemset_update)
+- [Bundle & gemset update](HOWTO-dev-bundle_and_gemset_update), relative to an Engine that includes large files using GIT-LFS
 
 
-### Best-practices
+### Webpacker, EM6 & Rails 6
+
+- [GoRails tutorial: how to include Bootstrap 4 into a new Rails 6 project](https://gorails.com/episodes/how-to-use-bootstrap-with-webpack-and-rails) :video: :link:
+- Posts about including jQuery in a Rails 6 project:
+  - [Blog post: adding jQuery to Rails 6 WebPacker](https://millarian.com/rails/adding-jquery-to-rails6-webpacker/) :link:
+  - [StackOverflow post about Bootstrap JS functions not loading in Rails 6/Webpacker](https://stackoverflow.com/questions/58195417/bootstrap-js-functions-not-loading-in-rails-6-webpacker) :link:
+  - [Goggle Developers blog - web fundamentals: add touch support to your site](https://developers.google.com/web/fundamentals/design-and-ux/input/touch) :link:
+
+
+### StimulusJS
+
+- [StimulusJS handbook](https://stimulus.hotwire.dev/handbook/origin) :link:
+- [StimulusJS reference](https://stimulus.hotwire.dev/reference/controllers) :link:
+- [How to add StimulusJS to a Rails 6 app](https://medium.com/better-programming/how-to-add-stimulus-js-to-a-rails-6-application-4201837785f9) :link: _(may be not well updated or slightly wrong for current versions)_
+
+
+### Generic Best-practices
 
 - [TDD/BDD work-flow](HOWTO-dev-TDD_BDD_workflow)
 - [Generic development best practices](HOWTO-dev-best_practices)
+- [Blog post: Tidy Views and Beyond with Decorators](https://thoughtbot.com/blog/tidy-views-and-beyond-with-decorators) :link:
 
 
 ### Debugging & tests

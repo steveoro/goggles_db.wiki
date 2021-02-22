@@ -20,7 +20,7 @@ Regarding code linters & documentation scans, each project as a dedicated `Guard
 
 Isolated base engine & common gem, no container usage.
 
-![GogglesDb build stages](images/goggles_db_build_stages.png)
+![GogglesDb CI pipeline](images/goggles_db_ci_pipeline.png)
 
 - [Semaphore 1.0](https://semaphoreci.com/steveoro/goggles_db): dual stage legacy build configuration, w/ full test suite run in one single stage
 - [Semaphore 2.0](https://steveoro.semaphoreci.com/projects/goggles_db): multi-staged build separated by testing context
@@ -28,14 +28,15 @@ Isolated base engine & common gem, no container usage.
 - [CodeClimate.com](https://codeclimate.com/github/steveoro/goggles_db): code-coverage & maintainability build
 - [CodeCov.io](https://codecov.io/gh/steveoro/goggles_db/): code-coverage & maintainability build
 - [~Coveralls.io~](https://coveralls.io/github/steveoro/goggles_db): ~code-coverage build~ _(NO LONGER SUPPORTED)_
-- [FOSSA](https://app.fossa.com/projects/custom%2B22810%2Fgit%40github.com%3Asteveoro%2Fgoggles_db.git/refs/branch/master/6d61c546d77e60e0f1a4d7b1125593d2b8fa293a): license scan
+- [FOSSA](https://app.fossa.com/projects/git%2Bgithub.com%2Fsteveoro%2Fgoggles_db/refs/branch/master/e27ec0bc6a0ec8cfaee0a186b596a6bc60206bb4): license scan
+
 
 
 ### `goggles_api`
 
 API service
 
-![GogglesAPI build stages](images/goggles_api_build_stages.png)
+![GogglesAPI CI pipeline](images/goggles_api_ci_pipeline.png)
 
 - [Semaphore 2.0](https://steveoro.semaphoreci.com/projects/goggles_api): multi-staged build separated by testing context
   => auto-updates code coverage at the end
@@ -44,10 +45,12 @@ API service
 - [CodeCov.io](https://codecov.io/gh/steveoro/goggles_api/): code-coverage & maintainability build
 - [~Coveralls.io~](https://coveralls.io/github/steveoro/goggles_api): ~code-coverage build~ _(NO LONGER SUPPORTED)_
 - [Docker.org](https://hub.docker.com/repository/docker/steveoro/goggles-api): container build; version-tagged images updated upon GitHub release publication
-- [FOSSA](): license scan
+- [FOSSA](https://app.fossa.com/projects/git%2Bgithub.com%2Fsteveoro%2Fgoggles_api/refs/branch/master/c4764ef6cd0cdcebf305c1365271baf725616626): license scan
 
 
 ### `goggles_main`
+
+![GogglesMain CI pipeline](images/goggles_main_ci_pipeline.png)
 
 Main front-end UI
 
@@ -57,7 +60,7 @@ Main front-end UI
 - [CodeClimate.com](https://codeclimate.com/github/steveoro/goggles_main): code-coverage & maintainability build
 - [CodeCov.io](https://codecov.io/gh/steveoro/goggles_main/): code-coverage & maintainability build
 - [Docker.org](https://hub.docker.com/repository/docker/steveoro/goggles-main): container build; version-tagged images updated upon GitHub release publication
-- [FOSSA](): license scan
+- [FOSSA](https://app.fossa.com/projects/git%2Bgithub.com%2Fsteveoro%2Fgoggles_main/refs/branch/main/2dbf8f13d242d0061a1eda5de55d354272471bbb): license scan
 
 
 ### `goggles_admin`

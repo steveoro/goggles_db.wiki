@@ -60,9 +60,9 @@ Each app container has dedicated names and refers to bespoke DB containers, whic
 
 | docker-compose extension | Rails environment | DB name | DB container | App container | Pub. port |
 | --- | --- | --- | --- | --- | --- |
-| `.dev.yml` | `development` | `goggles_development` | `goggles-db.dev` | `goggles-api.dev` | `8080` |
-| `.prod.yml` | `production` | `goggles` | `goggles-db.prod` | `goggles-api.prod` | `8080` |
-| `.staging.yml` | `staging` | `goggles` | `goggles-db.staging` | `goggles-api.staging` | `8080` |
+| `.dev.yml` | `development` | `goggles_development` | `goggles-db.dev` | `goggles-api.dev` | `8081` |
+| `.prod.yml` | `production` | `goggles` | `goggles-db.prod` | `goggles-api.prod` | `8081` |
+| `.staging.yml` | `staging` | `goggles` | `goggles-db.staging` | `goggles-api.staging` | `8081` |
 
 Currently `production` configuration is the only one that leaves SSL enforced (ON); `staging` disables it.
 
@@ -509,7 +509,7 @@ To create a new container from the "latest" tag (as an example), do:
 
 ```bash
 $> docker create --name goggles-api.prod \
-                 -p 127.0.0.1:8080:8080 \
+                 -p 127.0.0.1:8081:8081 \
                  -e MYSQL_ROOT_PASSWORD="My-Super-Secret-Pwd" \
                  --link goggles-db \
                  -v ~/Projects/goggles_api/config/master.key:/app/config/master.key \
@@ -572,7 +572,7 @@ Check out the full API Blueprints stored inside the repository for all details.
           -d '{"e": "steve.alloro@whatever.example", \
               "p": "<VALID_PASSWORD_FOR_THIS_USER>", \
               "t": "<API_STATIC_KEY_INSIDE_CREDENTIALS>"}' \
-              "localhost:8080/api/v3/session"
+              "localhost:8081/api/v3/session"
   HTTP/1.1 201 Created
   Content-Type: application/json
   [...snip...]
@@ -590,7 +590,7 @@ See [repository credentials: management and creation](https://github.com/steveor
   ```bash
   $>  curl -i -X GET -H "Content-Type: application/json" \
            -H 'Authorization: "Bearer <CORRECT_JWT_VALUE>"' \
-           "localhost:8080/api/v3/swimmer/142"
+           "localhost:8081/api/v3/swimmer/142"
   HTTP/1.1 200 OK
   Content-Type: application/json
   [...snip...]

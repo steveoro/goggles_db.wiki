@@ -157,33 +157,37 @@ $> sudo apt-get install pass
 
 2. You'll need the Docker helper that interfaces with the `pass` commands. For that, download, extract, make executable, and move `docker-credential-pass` (which is currently at v. 0.6.3):
 
-```bash
-$> wget https://github.com/docker/docker-credential-helpers/releases/download/v0.6.3/docker-credential-pass-v0.6.3-amd64.tar.gz && tar -xf docker-credential-pass-v0.6.3-amd64.tar.gz && chmod +x docker-credential-pass && sudo mv docker-credential-pass /usr/local/bin/
-```
+  ```bash
+  $> wget https://github.com/docker/docker-credential-helpers/releases/download/v0.6.3/docker-credential-pass-v0.6.3-amd64.tar.gz && tar -xf docker-credential-pass-v0.6.3-amd64.tar.gz && chmod +x docker-credential-pass && sudo mv docker-credential-pass /usr/local/bin/
+  ```
 
-3. Create a new `gpg2` key:
+3. Check that `docker-credential-pass` works. To do this, run `docker-credential-pass`. You should see: "`Usage: docker-credential-pass <store|get|erase|list|version>`".
+
+
+
+4. Create a new `gpg2` key:
 
 ```bash
 $> gpg2 --gen-key
 ```
 
-4. Follow prompts from the gpg2 utility. (Enter actual name, email & passphrase)
+5. Follow prompts from the gpg2 utility. (Enter actual name, email & passphrase)
 
-5. Initialize pass using the newly created key:
+6. Initialize pass using the newly created key:
 
-```bash
-$> pass init "<Your Name>"
-```
+  ```bash
+  $> pass init "<Your-actual-name-used-for-GPG>|<GPG-key-ID>"
+  ```
 
-6. You'll need to add the credentials store (`"credStore": "pass"`) in `$HOME/.docker/config.json` to tell the docker engine to use it. The value of the config property should be the suffix of the program to use (i.e. everything after the downloaded helper name `docker-credential-`).
+7. You'll need to add the credentials store (`"credStore": "pass"`) in `$HOME/.docker/config.json` to tell the docker engine to use it. The value of the config property should be the suffix of the program to use (i.e. everything after the downloaded helper name `docker-credential-`).
 
 In our example (using `pass` as storage & `docker-credential-pass` as helper) you can create the `$HOME/.docker/config.json` file manually:
 
-```json
-{
-  "credsStore": "pass"
-}
-```
+  ```json
+  {
+    "credsStore": "pass"
+  }
+  ```
 
 Alternatively, you can also add the `"credStore": "pass"` to the docker config using a single `sed` command:
 
@@ -191,9 +195,11 @@ Alternatively, you can also add the `"credStore": "pass"` to the docker config u
 $> sed -i '0,/{/s/{/{\n\t"credsStore": "pass",/' ~/.docker/config.json
 ```
 
-7. Log out with `docker logout` if you are currently logged in (this will also remove any previously plain-text credentials from the configuration file).
+8. Log out with `docker logout` if you are currently logged in (this will also remove any previously plain-text credentials from the configuration file).
 
-Login to docker to store the credentials. Use the correct username & omit the password from the command line. When you’re prompted for a password, enter the secret Docker authorization token instead.
+9. Login to docker to store the credentials with a simple `docker login`. Docker will ask for username and password and then you'll need to provide the passphrase used for GPG2.
+
+Alternatively, you can also specify the correct username & omit the password from the command line to use the Docker token for the credentials. When you’re prompted for a password, enter the secret Docker authorization token instead.
 
 _(The secret Docker token is currently available only inside our :key: config channel on Slack)_
 
@@ -201,7 +207,7 @@ _(The secret Docker token is currently available only inside our :key: config ch
 $> docker login --username steveoro
 ```
 
-On the first image pull the passphrase for the PGP key will be asked. If you are using a system-wide password manager and store the passphrase, you shouldn't be bothered anymore on any subsequent pull or push.
+In this case, on the first image pull the passphrase for the PGP key will be asked. If you are using a system-wide password manager and store the passphrase, you shouldn't be bothered anymore on any subsequent pull or push.
 
 Ref.:
 - [Docker engine credentials store](https://docs.docker.com/engine/reference/commandline/login/#credentials-store)

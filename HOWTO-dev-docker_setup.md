@@ -14,6 +14,9 @@
 
 ## Ubuntu: local setup as running service
 
+`docker-ce` is provided by docker.com, `docker.io` is provided by Debian.
+The first installs all the dependencies (possibly creating library duplicates), the second one typically goes the APT way and uses dynamic linking.
+
 Make sure any old version is uninstalled:
 
 ```bash

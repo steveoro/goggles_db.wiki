@@ -39,8 +39,11 @@ API service
 ![GogglesAPI CI pipeline](images/goggles_api_ci_pipeline.png)
 
 - [Semaphore 2.0](https://steveoro.semaphoreci.com/projects/goggles_api): multi-staged build separated by testing context
+
   => auto-updates code coverage at the end
+
   => starts automated Docker build on `latest` when successful
+
 - [CodeClimate.com](https://codeclimate.com/github/steveoro/goggles_api): code-coverage & maintainability build
 - [CodeCov.io](https://codecov.io/gh/steveoro/goggles_api/): code-coverage & maintainability build
 - [~Coveralls.io~](https://coveralls.io/github/steveoro/goggles_api): ~code-coverage build~ _(NO LONGER SUPPORTED)_
@@ -55,8 +58,13 @@ API service
 Main front-end UI
 
 - [Semaphore 2.0](https://steveoro.semaphoreci.com/projects/goggles_main): multi-staged build separated by testing context
+
+  => Multiple Cucumber runs to tests different devices & display sizes
+
   => auto-updates code coverage at the end
+
   => starts automated Docker build on `latest` when successful
+
 - [CodeClimate.com](https://codeclimate.com/github/steveoro/goggles_main): code-coverage & maintainability build
 - [CodeCov.io](https://codecov.io/gh/steveoro/goggles_main/): code-coverage & maintainability build
 - [Docker.org](https://hub.docker.com/repository/docker/steveoro/goggles-main): container build; version-tagged images updated upon GitHub release publication

@@ -101,6 +101,7 @@ _(:link: = external links)_
 - [SSL certificate setup](HOWTO-devops-SSL_server_setup)
 - [Semi-manual or in-depth log analysis](HOWTO-devops-log_analysis)
 - [Generic Logging & monitoring](HOWTO-devops-logging_and_monitoring) WIP :construction:
+- [Apache2 protected content behind login wall](HOWTO-devops-Apache2_password_protect)
 
 
 

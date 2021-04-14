@@ -46,7 +46,7 @@ This will generally give better performance because it avoids the expense of rea
   $> sudo vi /etc/apache2/sites-enabled/default-ssl.conf
 ```
 
-Authentication is done on a per-directory basis. To set up authentication, you will need to target the directory you wish to restrict with a <Directory ___> block.
+Authentication is done on a per-directory basis. To set up authentication, you will need to target the directory you wish to restrict with a `<Directory ___>` block.
 
 You'll need to add Basic Auth to each directory group. Something like this:
 
@@ -66,6 +66,31 @@ You'll need to add Basic Auth to each directory group. Something like this:
 </VirtualHost>
 ```
 
+In case you're operating a backend service running with a reverse proxy on an internal port, you can use an additional internal `Proxy` block instead of the `Directory` to restrict the proxied location with Basic Auth:
+
+```conf
+<VirtualHost *:80>
+  ServerAdmin webmaster@localhost
+  # (No DocumentRoot since this a reverse-proxy backend)
+  ErrorLog ${APACHE_LOG_DIR}/error.log
+  CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+  ProxyTimeout      60
+  ProxyPreserveHost	On
+  ProxyPass         /   http://localhost:8080/
+  ProxyPassReverse 	/   http://localhost:8080/
+
+  <Proxy http://localhost:8080>
+      Order deny,allow
+      Allow from all
+      Authtype Basic
+      Authname "Restricted content"
+      AuthUserFile /etc/apache2/.htpasswd
+      Require valid-user
+  </Proxy>
+</VirtualHost>
+```
+
 Before restarting the web server, you can check the configuration with the following command:
 
 ```bash
@@ -78,7 +103,7 @@ Since systemctl doesn’t display the outcome of all service management commands
 
 ```bash
   $> sudo systemctl restart apache2
-  $> sudo systemctl restart apache2
+  $> sudo systemctl status apache2
 ```
 
 

@@ -65,7 +65,7 @@ _(:link: = external links)_
 ### Goggles-specific
 
 - [Goggles credentials: management and creation](HOWTO-dev-Goggles_credentials)
-- [Code coverage & build setup](HOWTO-dev-code_coverage_setup)
+- [Build Pipeline setup](HOWTO-devops-build_pipeline_setup): full spec suite check with code coverage & auto-deploy for Continuous Delivery
 
 
 ### Docker
@@ -73,6 +73,11 @@ _(:link: = external links)_
 - Part 2: [setup & useful commands](HOWTO-dev-docker_setup)
 - Part 3: [docker-compose](HOWTO-dev-docker_compose)
 - [misc examples](HOWTO-dev-docker_examples)
+- [Blog: Docker ARG, ENV and .env - a Complete Guide](https://vsupalov.com/docker-arg-env-variable-guide/) :link:
+- [Blog: Access Private Repositories from Your Dockerfile Without Leaving Behind Your SSH Keys](https://vsupalov.com/build-docker-image-clone-private-repo-ssh-key/) :link:
+- [Blog: Access Private Repositories from Your Dockerfile Without Leaving Behind Your SSH Keys](https://vsupalov.com/build-docker-image-clone-private-repo-ssh-key/) :link:
+- [Blog: Deploying Rails 6 Assets with Docker and Kubernetes](https://blog.cloud66.com/deploying-rails-6-assets-with-docker/) :link:
+
 - [GogglesAPI: Docker usage](HOWTO-dev-docker_usage_for_GogglesApi): GogglesApi as reference implementation _(in-depth guide)_
 - [GogglesMain: Docker usage](#): WIP :construction:
 - [GogglesAdmin: Docker usage](#): WIP :construction:
@@ -102,6 +107,7 @@ _(:link: = external links)_
 - [Semi-manual or in-depth log analysis](HOWTO-devops-log_analysis)
 - [Generic Logging & monitoring](HOWTO-devops-logging_and_monitoring) WIP :construction:
 - [Apache2 protected content behind login wall](HOWTO-devops-Apache2_password_protect)
+- [Apache2 as a reverse proxy for containers](HOWTO-devops-Apache2_reverse_proxy_for_containers)
 
 
 

@@ -10,19 +10,19 @@ Install & configure Monit for checking MongoDB/web server status.
 
 ### Install:
 
-Install `vim` to edit config files (otherwise, use "nano" editor):
+Install `vim`, if you haven't, in order to edit config files (otherwise, use the `nano` editor):
 
 ```bash
 $> sudo apt-get install vim
 ```
 
-Install sendmail to send out mail notifies on process events:
+Install `sendmail` or `postfix` to send out email notifies on process events:
 
 ```bash
 $> sudo apt-get install sendmail
 ```
 
-Install monit:
+Install `monit`:
 
 ```bash
 $> sudo apt-get install monit
@@ -36,21 +36,10 @@ $> sudo update-rc.d monit defaults
 
 ### Edit config file:
 
-_(Update 20180807)_ Currently, on the main project there's a dedicated Capistrano task that creates the required configuration after a correct Monit installation.
-
-```bash
-$> cap <DEPLOY_ENV_NAME> monit:deploy_config
-```
-
-This will copy (overwrite) to the specified `DEPLOY_ENV_NAME` stage/server the required
-additional service configuration for the current app.
-
-(Typically, it will add checking for MySQL, Apache, Memory usage & DelayedJob services.)
-
 To fine tune the configuration file and in order to setup any additional services that are in need of monitoring (any other web server, additional DB server, whatever...), use:
 
 ```bash
-$> sudo vim /etc/monit/monitrc
+$> sudo vi /etc/monit/monitrc
 ```
 
 See below for some configuration examples.
@@ -92,9 +81,9 @@ $>  monit quit
 
 Configuration setup for resource monitoring:
 
-_----8<----_[`> vi /etc/monit/monitrc`]
+_----8<----_ [`> vi /etc/monit/monitrc`]
 
-```bash
+```config
 # [...]
 check system localhost
   group system
@@ -110,8 +99,8 @@ _----8<----_
 
 Configuration setup for Apache2 monitoring:
 
-_----8<----_[`> vi /etc/monit/monitrc`]
-```bash
+_----8<----_ [`> vi /etc/monit/monitrc`]
+```config
 # [...]
 check process apache2 with pidfile /run/apache2/apache2.pid
   group server
@@ -126,7 +115,7 @@ _----8<----_
 
 Configuration setup for NGinx monitoring:
 
-_----8<----_[`> vi /etc/monit/monitrc`]
+_----8<----_ [`> vi /etc/monit/monitrc`]
 ```bash
     # [...]
     check process nginx with pidfile /var/run/nginx.pid
@@ -161,8 +150,8 @@ $> monit start all
 
 Taken directly from Goggles, legacy vers. 5:
 
-_----8<----_[`> vi /etc/monit/monitrc`]
-```bash
+_----8<----_ [`> vi /etc/monit/monitrc`]
+```config
 # [...]
   set daemon 180            # check services at 2-minute intervals
     with start delay 120    # optional: delay the first check by 2-minutes

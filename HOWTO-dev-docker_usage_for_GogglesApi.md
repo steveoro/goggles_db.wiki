@@ -611,7 +611,7 @@ See [repository credentials: management and creation](https://github.com/steveor
 
 Upon each push to the CI build flow, the `latest` image gets automatically updated for any successful build.
 
-Other tagged images (`ENVIRONMENT-MAJOR.MINOR.BUILD`) will yield a rebuild only when a new source release is done on GitHub: the source repo becomes tagged with a `MAJOR.MINOR.BUILD` version code and a new `tar`red release becomes available.
+Other tagged images (`ENVIRONMENT-MAJOR.MINOR.BUILD`) will yield a rebuild only when a new source release is done on GitHub: the source repo becomes tagged with a `MAJOR.MINOR.BUILD` version code and a new `tar` release becomes available.
 
 Be sure to log into DockerHub before any `pull` or `push` operation from the Docker repository.
 

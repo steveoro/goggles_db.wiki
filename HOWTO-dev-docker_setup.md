@@ -6,7 +6,7 @@
 - [How to install Docker On Ubuntu 18.04](https://phoenixnap.com/kb/how-to-install-docker-on-ubuntu-18-04), by PhoenixNap
 - [Docker on Linux, post-install](https://docs.docker.com/engine/install/linux-postinstall/)
 
-- [How to install docker-compose On Ubuntu 18.04 by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-docker-compose-on-ubuntu-18-04)
+- [How to install docker-compose On Ubuntu 20.04 by DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04)
 
 - [Dockerizing a Rails app](https://iridakos.com/programming/2019/04/07/dockerizing-a-rails-application)
 

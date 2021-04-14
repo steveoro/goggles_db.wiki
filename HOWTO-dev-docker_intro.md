@@ -138,7 +138,7 @@ You can create multiple custom networks with Docker and add containers to one or
 
 Creating custom networks is specially needed when:
 
-- You are on the same single host and have more several composed containers that need to communicate with each other. In this case, you could have a custom bridge between them to make this networking "invisible" to the parent host, or you could choose to rely on the host network itself to rely the communications (mapping ports correctly).
+- You are on the same single host and have several composed containers that need to communicate with each other. In this case, you could have a custom bridge between them to make this networking "invisible" to the parent host, or you could choose to rely on the host network itself to rely the communications (mapping ports correctly).
 
 - You have more than one composed container, as above, but across different hosts. This case is more complicated because it needs an "overlay network". Check out the referenced articles above for more info (an additional key-value store service is needed before creating the network). In any case, whenever the deployment configuration involves more than 1 host, rely upon [Kubernetes :link:](https://kubernetes.io/docs/home/) or [Docker Swarm :link:](https://docs.docker.com/engine/swarm/) for a more high level approach on the management of the resulting container cloud.
 

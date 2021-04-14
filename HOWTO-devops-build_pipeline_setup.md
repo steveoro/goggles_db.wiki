@@ -57,6 +57,28 @@ The first 3 have context definition for building locally an image and obtaining 
 Depending on the project, additional configuration files may be mapped onto the container to bespoke the setup for the running host. For instance, the `docker-compose.deploy_<ENV_SHORT_NAME>.yml` files for `goggles_main` add mapping for `config/environment/*.rb` in order to use host-specific versions of them.
 
 
+## Environment conventions
+
+| | `development` | `production` | `staging` | `test` |
+| --- | --- | --- | --- | --- |
+| _Assets type_ | uncached | cached & precompiled | cached & precompiled | uncached |
+| _Usability_ | localhost-only | localhost & deploy-ready | localhost & deploy-ready | localhost & test-suite ready |
+| _Versioning_ | tagged version | tagged version | latest version | latest version |
+| _Rails DB_ | `goggles_development` | `goggles` | `goggles` | `goggles_test` |
+| _app & DB Docker services_ | `main` | `main` | `main.staging` | / |
+| | `api` | `api` | `api.staging` | / |
+| | `goggles-db` | `goggles-db` | `goggles-db.staging` | / |
+| _app & DB containers_ | `goggles-main.dev` | `goggles-main` | `goggles-main.staging` | / |
+| | `goggles-api.dev` | `goggles-api` | `goggles-api.staging` | / |
+| | `goggles-db.dev` | `goggles-db` | `goggles-db.staging` | / |
+| _Docker ports_ | _main:_ 8080 | _main:_ 8080 | _main:_ 9080 | / |
+| | _api...:_ 8081 | _api...:_ 8081 | _api...:_ 9081 | / |
+| | _db....:_ 33060 | _db....:_ 33060 | _db....:_ 33070 | / |
+
+- `production` & `staging` are designed to coexist & being run at the same time, pointint to different services and different volumes (although the DB has the same name, it's actually a different set of files).
+
+- when run locally with Rails from a cloned project root all environments should be able to cohexist, with `production` & `staging` pointing to the same local DB.
+
 
 ## Deploy-like scenario: running any image using the custom docker-compose scripts
 

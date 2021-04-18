@@ -71,9 +71,9 @@ Depending on the project, additional configuration files may be mapped onto the 
 | _app & DB containers_ | `goggles-main.dev` | `goggles-main` | `goggles-main.staging` | / |
 | | `goggles-api.dev` | `goggles-api` | `goggles-api.staging` | / |
 | | `goggles-db.dev` | `goggles-db` | `goggles-db.staging` | / |
-| _Docker ports_ | _main:_ 8080 | _main:_ 8080 | _main:_ 9080 | / |
-| | _api...:_ 8081 | _api...:_ 8081 | _api...:_ 9081 | / |
-| | _db....:_ 33060 | _db....:_ 33060 | _db....:_ 33070 | / |
+| _Docker ports_ | 8080 _(main)_ | 8080 _(main)_ | 9080 _(main)_ | / |
+| | 8081 _(api)_ | 8081 _(api)_ | 9081 _(api)_ | / |
+| | 33060 _(db)_ |33060 _(db)_ | 33070 _(db)_ | / |
 
 - `production` & `staging` are designed to coexist & being run at the same time, pointint to different services and different volumes (although the DB has the same name, it's actually a different set of files).
 

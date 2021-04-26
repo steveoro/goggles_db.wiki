@@ -1,4 +1,4 @@
-# HOWTO: `crontab` jobs setup and log rotation.
+# HOW-TO: `crontab` jobs setup and log rotation.
 
 The following document talks about `crontab` and the custom implementation of the `log:log_rotate` task, which
 works similarly to the System's `logrotate` but with fewer and simpler options.
@@ -72,7 +72,7 @@ The Cronjob timing is based upon:
 
 
 
-### Example:
+### Examples:
 
 ```
     15 * * * *
@@ -90,20 +90,20 @@ The Cronjob timing is based upon:
 
 ### Typical crontab entry for a recurrent DB backup:
 
-A sample entry for the above rake task execution (one-liner, no password protection):
+A sample entry that will run a simple rake task (as a one-liner, with no password protection):
 
 ```
 MAILTO=<MAILTO_ADDRESS_FOR_NOTIFICATIONS>
 
 # Main app maintenance:
-30 2 * * * /bin/bash -l -c "cd /var/www/<SITE_NAME>/current && /usr/share/rvm/gems/<GEMSET_NAME>/bin/bundle exec rake RAILS_ENV=production sql:dump"
+00 2 * * * /bin/bash -l -c "cd /var/www/<SITE_NAME>/current && /usr/share/rvm/gems/<GEMSET_NAME>/bin/bundle exec rake RAILS_ENV=production sql:dump"
 ```
 
 
 ***
 
 
-## How-To: edit `crontab` to execute tasks + email notification:
+## How-To: edit `crontab` to execute complex tasks with email notification:
 
 ### **0**. Log on your remote server
 
@@ -127,6 +127,7 @@ Inside the script, we'll be using grep to get the passwords from the database co
 We shall be able to send via email the resulting text safely, without any sensitive information released in clear.
 
 `----8<----` [`/root/crontab_script`]
+
 ```bash
   #!/bin/bash
 
@@ -140,6 +141,7 @@ We shall be able to send via email the resulting text safely, without any sensit
   # If you're using monit:
   monit status
 ```
+
 `----8<---- `
 
 Typically, `<PATH_TO_DEPLOY_ROOT>` is `/var/www/<SITE_NAME>/current` when deploying with Capistrano.
@@ -165,7 +167,17 @@ Edit `crontab` in order to launch the script, and add also a mail notification, 
 ```bash
 $> crontab -e
 ```
-_(Do your edits and save)_
+Do the edits using the example with the `MAILTO` field as shown in the previous section, customize it running the `/root/crontab_script` instead (created previously) and save:
+
+```crontab
+MAILTO=<MAILTO_ADDRESS_FOR_NOTIFICATIONS>
+
+# Main app maintenance:
+00 2 * * * /bin/bash -l /root/crontab_script
+
+# Adjust ntpdate:
+0 0 * * * /etc/network/ip-up.d/ntpdate
+```
 
 
 ### **4**. Reload the Cron service aftewards
@@ -173,3 +185,5 @@ _(Do your edits and save)_
 ```bash
   $> service cron reload
 ```
+
+Done!

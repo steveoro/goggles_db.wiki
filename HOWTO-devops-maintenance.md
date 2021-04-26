@@ -1,65 +1,72 @@
-# HOWTO: MAINTENANCE Mode toggle
+# HOWTO: Maintenance Mode toggle
 
-"Maintenance mode" affects a single environment linked to an instance of GogglesDb and can be toggled directly from a Rails console with:
+Goggles has two types of "Maintenance mode":
+
+- _"static" or "physical" maintenance:_ the app & its services are replaced by a static site and can be safely turned off or worked upon;
+
+- _"dynamic" or "logical" maintenance:_ a setting flag makes both the API & the main front-end cease accepting requests (with the exception of some admin-only calls); all front-end URLs are redirected to the maintenance page.
+
+## "Dynamic" maintenance mode
+
+Toggle maintenance from the Rails console with:
 
 ```ruby
 > GogglesDb::AppParameter.maintenance = true
+
+# Check maintenance mode:
+> GogglesDb::AppParameter.maintenance?
 ```
 
-Maintenance mode toggled this way will simply re-direct any UI or front-end request to a single view displaying an 'end_date' message for the maintenance to end.
-
-Maintenance mode is NOT toggled off by default when the time & date are reached, the message is just there for user information.
-
-
-## Toggling Maintenance using the rake task:
-
-:construction:
-
-_**WHAT FOLLOWS IS OUTDATED**_
-
-_(See `lib/tasks/local_deploy.rb`, `#build:maintenance`)_
-
-
-### (Manual) Maintenance mode **ON**:
-
-Toggle maintenance mode using a default +2h `end_date` message:
+Or use the rake task when working on `localhost`:
 
 ```bash
-$> ROLES=app cap ocean remote:maintenance_on
+> rails mainenenance:on
+
+# Toggle off with:
+> rails mainenenance:off
 ```
 
-Toggle maintenance mode with a custom `end_date` message:
+When targeting the remote `host`, specify the correct deploy _stage_ and use the analogous Capistrano task.
+
+For instance, in `production`:
 
 ```bash
-$> ROLES=app cap ocean remote:rake
-```
+> cap production mainenenance:on
 
-_(wait for console prompt)_
-
-```bash
-> RAILS_ENV=production build:maintenance end_date="2015-03-26 08:00"
+# Toggle off with:
+> cap production mainenenance:off
 ```
 
 
-* * *
+---
 
 
-### (Manual) Maintenance mode **OFF**:
+## "Static" maintenance mode
 
-Un-toggle maintenance mode:
+Toggle on the static maintenance site on the remote `host` using the dedicated Capistrano task `maintenance:site`.
+
+Specify the correct deploy _stage_. For instance, in `production`:
 
 ```bash
-$> ROLES=app cap ocean remote:maintenance_off
+# Toggle on with:
+> cap production mainenenance:site
+# Or:
+> cap production mainenenance:site[on]
+
+# Toggle off with:
+> cap production mainenenance:site[off]
 ```
 
-Alternatively:
+The above is the high-level equivalent of:
 
 ```bash
-$> ROLES=app cap ocean remote:rake
-```
+# Turning static site on:
+$> sudo a2dissite goggles-prod goggles-prod-le-ssl
+$> sudo a2ensite maintenance maintenance-le-ssl
+$> sudo systemctl restart apache2
 
-_(wait for console prompt)_
-
-```bash
-> RAILS_ENV=production build:maintenance mode=0
+# Turning static site off:
+$> sudo a2dissite maintenance maintenance-le-ssl
+$> sudo a2ensite goggles-prod goggles-prod-le-ssl
+$> sudo systemctl restart apache2
 ```

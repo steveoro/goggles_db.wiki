@@ -2,10 +2,11 @@
 
 ## References
 
-- [CodeClimate.com docs: configuring test coverage](https://docs.codeclimate.com/docs/configuring-test-coverage)
-- [CodeCov.io docs](https://docs.codecov.io/docs)
+- [Wiki: Cold-Deploy Server set-up, framework intro and overview](HOWTO-coldsetup-01_intro_and_gotchas)
+- [CodeClimate.com docs: configuring test coverage](https://docs.codeclimate.com/docs/configuring-test-coverage) :link:
+- [CodeCov.io docs](https://docs.codecov.io/docs) :link:
 
-The simple idea behind the current build pipeline is to be _as fully automated as possible,_ with _the least human intervention._ This, in turn, expands to:
+The simple idea behind the current build pipeline is to be _as fully automated as possible,_ with _the least human intervention._ As additional bonus, we'll add:
 
 1. support for both `staging` & `production` servers
 2. test suite run for different destination devices
@@ -14,9 +15,19 @@ The simple idea behind the current build pipeline is to be _as fully automated a
 
 Any push to the `main`|`master` branch of a project will trigger a _`latest` update_ build.
 
-Conversely, _tagged release_ builds are spawn by simply tagging the current `main` or `master` branch of a project, directly from the GitHub account of the maintainer. Tags should be equal to - or at least coherent with - the current sematic versioning of that specific project (`MAJOR.MINOR.PATCH`).
+Conversely, _tagged release_ builds are spawn by simply tagging the current `main` or `master` branch of a project, directly from the GitHub account of the maintainer.
 
-Each sub-project thus includes several builds configurations, depending on scope, target and environment.
+Tags should be equal to - or at least coherent with - the current sematic versioning of that specific project (`MAJOR.MINOR.PATCH`).
+
+Given that we're aiming at running dockerized applications, the normal test suite build has first to be promoted to a Docker build; then, in turn, it has to be promoted for actual deployment only when completely successful.
+
+
+_The resulting simple flow behind the current Build Pipeline setup:_
+
+![Pipeline hi-level graph](images/build_pipeline_hilevel.png)
+
+
+Each sub-project thus includes several build configurations, depending on scope, target and environment.
 
 Each build is composed of different steps, the majority of which start automatically as soon as the changes are pushed back to the repository (or the release is made from GitHub).
 
@@ -205,11 +216,23 @@ Main front-end UI
 ---
 
 
+### HOW-TO: Trigger a _manual_ deployment
+
+Starting directly from Semaphore UI for any completed build, scroll the build pipeline until the Deploy stage becomes visible.
+
+Click on the "Deploy" button => click on "Promote now".
+
+![GogglesMain manual deploy](images/manual_deploy_trigger.png)
+
+
+---
+
+
 ### `goggles_chrono`
 
 Chronometer sub-app for direct race timing recording, editing & upload. Isolated Engine mounted directly on `Main`.
 
-- [Semaphore 2.0](): multi-staged build separated by testing context and job phases
+- [Semaphore 2.0](#): multi-staged build separated by testing context and job phases
 
   => Multiple Cucumber runs to tests different devices & display sizes
 
@@ -217,12 +240,12 @@ Chronometer sub-app for direct race timing recording, editing & upload. Isolated
 
   => any tagged release on GitHub will yield another build, bearing the GitHub tag as parameter
 
-- [CodeClimate.com](): code-coverage & maintainability build
-- [CodeCov.io](): code-coverage & maintainability build
-- [Docker.org](): container build; version-tagged images updated upon GitHub release publication
-- [FOSSA](): license scan
+- [CodeClimate.com](#): code-coverage & maintainability build
+- [CodeCov.io](#): code-coverage & maintainability build
+- [Docker.org](#): container build; version-tagged images updated upon GitHub release publication
+- [FOSSA](#): license scan
 
-_(TODO)_
+_(WIP: :construction:)_
 
 
 ---
@@ -232,7 +255,7 @@ _(TODO)_
 
 Admin UI, working stand-alone as a Docker container, interfacing directly to a server hosting the API container, runnable anywhere (typically: `localhost`).
 
-- [Semaphore 2.0](): multi-staged build separated by testing context and job phases
+- [Semaphore 2.0](#): multi-staged build separated by testing context and job phases
 
   => Multiple Cucumber runs to tests different devices & display sizes
 
@@ -242,18 +265,18 @@ Admin UI, working stand-alone as a Docker container, interfacing directly to a s
 
   => any tagged release on GitHub will yield another build, bearing the GitHub tag as parameter
 
-- [CodeClimate.com](): code-coverage & maintainability build
-- [CodeCov.io](): code-coverage & maintainability build
-- [Docker.org](): container build; version-tagged images updated upon GitHub release publication
-- [FOSSA](): license scan
+- [CodeClimate.com](#): code-coverage & maintainability build
+- [CodeCov.io](#): code-coverage & maintainability build
+- [Docker.org](#): container build; version-tagged images updated upon GitHub release publication
+- [FOSSA](#): license scan
 
-_(TODO)_
+_(WIP: :construction:)_
 
 
 ---
 
 
-## CodeClimate test reporter
+## HOW-TO: CodeClimate test reporter
 
 CodeClimate relies on a stand-alone binary utility to report the code coverage to the remote service.
 

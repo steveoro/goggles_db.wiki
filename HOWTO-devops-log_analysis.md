@@ -3,8 +3,7 @@
 ## Synopsis:
 
 To quickly analyze existing log files, mainly the `access.log` of the web server
-and the `production.log` from the app server, we use a couple of command line tools
-that need to be launched from the Bash shell after having copied the log files locally.
+and the `production.log` from the app server, we use a couple of command line tools that need to be launched from the Bash shell after having copied the log files locally.
 
 
 ### References:
@@ -21,8 +20,7 @@ Some tools:
 
 `request-log-analyzer` is a gem dedicated to quickly analyze Rails environment log files.
 
-GoAccess works almost instantly with the standard Apache2 `access.log` file and it's
-dedicated to the anaysis of web servers'access log files.
+GoAccess works almost instantly with the standard Apache2 `access.log` file and it's dedicated to the anaysis of web servers'access log files.
 
 We haven't tested LogStash with our current configuration yet, although is highly customizable.
 

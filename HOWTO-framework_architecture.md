@@ -1,0 +1,66 @@
+# HOWTO: Project & Framework architecture, version 7+
+
+## Bird's eye view
+
+Two web-apps are currently available:
+
+1. **Main client front-end UI** (project `goggles_main`); stand-alone Rails application used to search or check meeting results, swimmer progress, register new timings from live events (project `goggles_chrono`) & request their storage, mainly by way of API requests (project `goggles_api`). It can be run as a composed Docker container.
+
+![Goggles-v7 main](images/Goggles-v7_main.png)
+
+2. **Admin dashboard & interface UI** (project `goggles_admin`); stand-alone Rails application for most manual administrative tasks. It can be run as a composed Docker container.
+
+![Goggles-v7 admin](images/Goggles-v7_admin.png)
+
+Both Rails applications are using the same MySql/MariaDB database.
+
+All models and most of the authentication utilities are stubbed inside the reusable _core_ DB engine (project `goggles_db`), which is a Rails namespaced engine used by all other framework projects.
+
+A third Rails application, **Goggles Import** (project `goggles_import`, which was actively used up to version 6 for scraping published results and meeting calendars from other Web sites), with an architecture basically analogue to "Goggles Admin" is currently planned for development but held until further notice.
+
+Both "Goggles Admin" & "Goggles Import" talk the main front-end ("Goggles Main") via API calls which, in turn, serializes changes to its back-end database.
+
+Some changes are immediately applied while others, deemed to be more "complex" or "critical", are enqueued and processed sequentially thorough a series of _"micro-transactions"_.
+
+
+## About micro-transactions
+
+Each micro-transaction involves updating or creating a single specific database entity (such as `Meeting` or `MeetingIndividualResult`) and comes with implicit bindings to other linked entities (such as `MeetingSession` or `MeetingProgram`) or sub-entities (such as `CategoryType` or `EventType`).
+
+At individual transaction runtime, all linked data may be directly available allowing the transaction to complete. Some other time, obviously it may not.
+
+Thus, each micro-transaction can either be flagged as:
+
+- _successful_, if it can resolve all of its linked sub-entities data (the micro-transaction can be consumed);
+- _waiting_, if allegedly some of its needed data will become available later on (the micro-transaction will remain in the queue indefinitely);
+- _conflicting_, if it contains conflicting requests with existing data (meaning it can't safely overwrite existing data and _requires manual intervention_);
+- _failed_, if its data contains any kind of unrecoverable error (from the parsing of its source dataset or from wrongly-set or non-existing links).
+
+Micro-transactions are processed by the Main application as ActiveJobs and managed by the Admin front-end.
+
+
+---
+
+
+## Framework projects recap
+
+
+- **[`goggles_db`](https://github.com/steveoro/goggles_db): shared DB engine**
+
+  Namespaced Rails Engine encapsulating all main models and classes, strategies, decorators, spec factories and core support tasks and most of the basic configuration and settings.
+
+- **[`goggles_api`](https://github.com/steveoro/goggles_api): API application**
+
+  Stand-alone Rails application that holds all the API endpoints with JWT-based authentication. Can be run as a stand-alone Docker container.
+
+- **[`goggles_main`](https://github.com/steveoro/goggles_main): Main UI client web app**
+
+  Main Rails web client / front-end. Includes both `goggles_db` & `goggles_chrono` gems. Can be run as a composed Docker service, which includes a running `goggles_api` container image (plus the actual database engine).
+
+- **[`goggles_chrono`](https://github.com/steveoro/goggles_chrono): Chrono UI sub-app**
+
+  Rails namespaced engine that wraps all the "Goggles Chrono" UI part and is included in the `goggles_main` project.
+
+- **[`goggles_admin2`](https://github.com/steveoro/goggles_admin2): Admin dashboard web app**
+
+  Stand-alone Rails application that implements an admin web interface for managing the database and importing new data sets. Can be run as a stand-alone Docker container.

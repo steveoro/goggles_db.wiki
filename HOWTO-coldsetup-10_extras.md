@@ -3,7 +3,7 @@
 
 ## Part 10: misc extra considerations & examples
 
-Some manual intervention procedure examples follows (normally not required).
+Following up, some manual intervention procedure examples (normally not required).
 
 
 ---

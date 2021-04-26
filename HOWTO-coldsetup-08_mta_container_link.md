@@ -330,7 +330,28 @@ submission inet n       -       y       -       -       smtpd
 ```
 
 
-### Recap 3: making SSMTP configuration dynamic
+### Recap 3: change sender identity (root)
+
+The best way to do this, is adding a bespoke user description for the app user that sends out the messages.
+
+This can be easily achived with something like `chfn`. In Ubuntu, for example:
+
+```bash
+$> sudo chfn -f 'Deploy Sysop' deploy
+$> sudo chfn -f 'Goggles Mailer' root
+```
+
+If `chfn` isn't directly available, as the case with Alpine Linux, simply add the `shadow` package to the container Dockerfile and use `usermod` instead.
+
+Connect to the running container and type (or add these as steps for the image construction):
+
+```bash
+$# apk add shadow
+$# usermod -c 'Goggles Mailer' root
+```
+
+
+### Recap 4: making SSMTP configuration dynamic
 
 So far, so good, the only issue being Docker will _create the bridge network dynamically_: the IPs are inevitably bound to change after every service restart.
 

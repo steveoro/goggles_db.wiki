@@ -3,7 +3,7 @@
 
 ## Part 10: misc extra considerations & examples
 
-Following up, some manual intervention procedure examples (normally not required).
+Following up, some manual intervention procedure examples.
 
 
 ---
@@ -202,3 +202,41 @@ This is a test.
 .
 QUIT
 ```
+
+
+---
+
+
+## Extra 5: DB rebuild/restore from a backup dump
+
+Rebuilding the whole DB from a backup can be CPU & memory intensive and also quite long, so it should be done only after enabling the static maintenance mode.
+
+Assuming we have already a valid `production` dump on localhost's `./db/dump`...
+
+1. Toggle static maintenance site to work freely with the back-end DB:
+
+   ```bash
+   $> cap production maintenance:site
+   ```
+
+2. Upload the `production` dump (found @`db/dump`):
+
+   ```bash
+   $> cap production db:dump[put]
+   ```
+
+3. Rebuild it directly on the host (better):
+
+   ```bash
+   $> ssh deploy@master-goggles.org
+
+   # At remote host:
+   $> docker exec -it goggles-main sh -c 'bundle exec rails db:rebuild'
+   $> exit
+   ```
+
+4. Toggle off static maintenance:
+
+   ```bash
+   $> cap production maintenance:site[off]
+   ```

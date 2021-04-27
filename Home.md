@@ -1,4 +1,6 @@
-_Note: :arrow_right: this WiKi refers to framework versions **v7+** and above_
+_:arrow_right: this WiKi refers to framework versions **v7+** and above_
+
+_(:link: = external links)_
 
 # Index
 
@@ -33,16 +35,15 @@ _Note: :arrow_right: this WiKi refers to framework versions **v7+** and above_
 ---
 
 
-## Generic Best-practices
+## Best-practices
 
 - [TDD/BDD work-flow](HOWTO-dev-TDD_BDD_workflow)
 - [Generic development best practices](HOWTO-dev-best_practices)
+- [More in-depth coding & testing best practices](HOWTO-dev-in_depth_best_practices), with design patterns and tips (it applies well to other languages)
 - [Blog post: Tidy Views and Beyond with Decorators](https://thoughtbot.com/blog/tidy-views-and-beyond-with-decorators) :link:
 
 
-## Dev HOW-TOs & tutorials
-
-_(:link: = external links)_
+## Dev-specific
 
 - [generic Dev environment setup](HOWTO-dev-generic_dev_environment)
 - [RVM](HOWTO-dev-RVM)
@@ -60,14 +61,15 @@ _(:link: = external links)_
 - [Setup a quick Mock-up API server for testing responses](HOWTO-devops-setup_quick_api_mockup_server)
 
 
+## DevOps
 
-## DevOps: maintenance
+### Maintenance
 
 - [Maintenance mode](HOWTO-devops-maintenance)
 - [Capistrano supporting tasks](HOWTO-devops-capistrano_tasks)
 
 
-## DevOps: HOW-TO topics
+### Misc
 
 _General WiKi pages about specific topics._
 
@@ -105,6 +107,17 @@ _Step-by-step scripted procedure towards a Cold-deploy Server setup, divided in 
 _Store here any additional, relevant & useful article or blog post link._
 
 
+### Docker
+- Part 1: [intro & basic concepts](HOWTO-dev-docker_intro)
+- Part 2: [setup & useful commands](HOWTO-dev-docker_setup)
+- Part 3: [docker-compose](HOWTO-dev-docker_compose)
+- [misc examples](HOWTO-dev-docker_examples)
+- [Blog: Docker ARG, ENV and .env - a Complete Guide](https://vsupalov.com/docker-arg-env-variable-guide/) :link:
+- [Blog: Access Private Repositories from Your Dockerfile Without Leaving Behind Your SSH Keys](https://vsupalov.com/build-docker-image-clone-private-repo-ssh-key/) :link:
+- [Blog: Access Private Repositories from Your Dockerfile Without Leaving Behind Your SSH Keys](https://vsupalov.com/build-docker-image-clone-private-repo-ssh-key/) :link:
+- [Blog: Deploying Rails 6 Assets with Docker and Kubernetes](https://blog.cloud66.com/deploying-rails-6-assets-with-docker/) :link:
+
+
 ### Webpacker, EM6 & Rails 6
 
 - [GoRails tutorial: how to include Bootstrap 4 into a new Rails 6 project](https://gorails.com/episodes/how-to-use-bootstrap-with-webpack-and-rails) :video: :link:
@@ -115,7 +128,7 @@ _Store here any additional, relevant & useful article or blog post link._
   - [Goggle Developers blog - web fundamentals: add touch support to your site](https://developers.google.com/web/fundamentals/design-and-ux/input/touch) :link:
 
 
-### Misc / additional topics
+### Misc
 
 - [nvm & NodeJS setup](HOWTO-dev-misc-node_setup)
 - [yarn setup](HOWTO-dev-misc-yarn_setup)
@@ -126,14 +139,3 @@ _Store here any additional, relevant & useful article or blog post link._
 - [StimulusJS handbook](https://stimulus.hotwire.dev/handbook/origin) :link:
 - [StimulusJS reference](https://stimulus.hotwire.dev/reference/controllers) :link:
 - [How to add StimulusJS to a Rails 6 app](https://medium.com/better-programming/how-to-add-stimulus-js-to-a-rails-6-application-4201837785f9) :link: _(may be not well updated or slightly wrong for current versions)_
-
-
-### Docker
-- Part 1: [intro & basic concepts](HOWTO-dev-docker_intro)
-- Part 2: [setup & useful commands](HOWTO-dev-docker_setup)
-- Part 3: [docker-compose](HOWTO-dev-docker_compose)
-- [misc examples](HOWTO-dev-docker_examples)
-- [Blog: Docker ARG, ENV and .env - a Complete Guide](https://vsupalov.com/docker-arg-env-variable-guide/) :link:
-- [Blog: Access Private Repositories from Your Dockerfile Without Leaving Behind Your SSH Keys](https://vsupalov.com/build-docker-image-clone-private-repo-ssh-key/) :link:
-- [Blog: Access Private Repositories from Your Dockerfile Without Leaving Behind Your SSH Keys](https://vsupalov.com/build-docker-image-clone-private-repo-ssh-key/) :link:
-- [Blog: Deploying Rails 6 Assets with Docker and Kubernetes](https://blog.cloud66.com/deploying-rails-6-assets-with-docker/) :link:

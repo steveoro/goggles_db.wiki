@@ -2,24 +2,25 @@
 
 ## References:
 
-- [RSpec docs](https://www.relishapp.com/rspec/)
-- [Rails Guides on testing](http://guides.rubyonrails.org/testing.html)
-- [Better Specs](http://betterspecs.org/)
-- [Sensible tests for happiness](http://fredwu.me/post/59395419899/writing-sensible-tests-for-happiness)
-- [Testing w/ RSpec and FactoryGirl: Model specs](http://everydayrails.com/2012/03/19/testing-series-rspec-models-factory-girl.html)
-- [Testing w/ RSpec and FactoryGirl: Controller specs](http://everydayrails.com/2012/04/07/testing-series-rspec-controllers.html)
-- [Testing w/ RSpec and FactoryGirl: Requests specs](http://everydayrails.com/2012/04/24/testing-series-rspec-requests.html)
-- [Technical Debt Quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html)
+- Wiki page about [in-depth best-practices & common design patters](HOWTO-dev-in_depth_best_practices)
+- [RSpec docs](https://www.relishapp.com/rspec/) :link:
+- [Rails Guides on testing](http://guides.rubyonrails.org/testing.html) :link:
+- [Better Specs](http://betterspecs.org/) :link:
+- [Sensible tests for happiness](http://fredwu.me/post/59395419899/writing-sensible-tests-for-happiness) :link:
+- [Testing w/ RSpec and FactoryGirl: Model specs](http://everydayrails.com/2012/03/19/testing-series-rspec-models-factory-girl.html) :link:
+- [Testing w/ RSpec and FactoryGirl: Controller specs](http://everydayrails.com/2012/04/07/testing-series-rspec-controllers.html) :link:
+- [Testing w/ RSpec and FactoryGirl: Requests specs](http://everydayrails.com/2012/04/24/testing-series-rspec-requests.html) :link:
+- [Technical Debt Quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html) :link:
 
 
-We won't waste words to endorse further or evangelize TDD/BDD: it's simply the way to go.
+We won't waste words to endorse further or evangelize TDD/BDD: for us it's simply the way to go.
 
 _If you're still in doubt, just ask Steve a brief comment about it and he shall entertain you for the rest of the day. ...Ah! True story!_ :wine_glass:
 
 
-## Develop/commit flow:
+## Develop-debug-commit flow:
 
-Auto-testing is important as much as you code versioning system: we prefer RSpec over the rest.
+Auto-testing is important as much as your code versioning system: we prefer [RSpec](https://www.relishapp.com/rspec/) over the rest.
 
 - Write the descriptions in your RSpec tests so that once you run the whole suite with an `rspec -f doc`, the output is in readable English and descriptive enough for the expected behavior of the different parts of the applications and their use-case.
 
@@ -29,12 +30,11 @@ Auto-testing is important as much as you code versioning system: we prefer RSpec
 
 - Remember to do a `git pull` before starting a new coding session, in case someone else wrote additional branches or pull requests. "Just to stay in the loop."
 
-- Commit _**early**_, commit _**often**_. Try to `push` only after your branch is "stable", especially when working with other teammates on the same feature. If your push is gonna break the build because it's still incomplete or you couldn't test it all on time, tell it to your co-workers so that you won't waste their time.
+- Commit _**early**_ & commit _**often**_. Try to `push` only after your branch is "stable", especially when working with other teammates on the same feature. If your push is gonna break the build because it's still incomplete or you couldn't test it all on time, tell that to your co-workers so that you won't waste their time.
 
 - Again, possibly _NEVER push commits with failing specs_ (especially for this project).
-  **Investigate the issue** before committing and disable the test only if you really, really have to commit anyway.
-
-  Since an automated build is run _as soon as you push the changes_, in order to avoid useless mail error messages to the repo maintainers -- which could mean also yourself, depending on the project. This is not imperative but consider it as a polite but firm request.
+  **Investigate the issue** _before committing & pushing the changes._ Disable the test only as a last resort, if you really, really have to commit anyway.
+  The build is automated and is run _as soon as you push the changes_. Having the build  tested locally for passing before pushing the changes is not imperative but it's at least a polite but firm request to reduce error messages to the maintainers.
 
 
 Keep in mind that, although most of the Rails stuff gets refreshed inside the Zeus/Spring context, when modifying certain start-up application files (`config/*`, `lib/*`, ...) a full cold-restart of the preloading server may be required anyway to reflect the changes.
@@ -43,6 +43,40 @@ Keep in mind that, although most of the Rails stuff gets refreshed inside the Ze
 In this case, simply hit `CTRL-C` to halt _Zeus_ (or `spring stop` for _Spring_, when started with `spring server`), followed by a `zeus start` (or `spring server`) afterwards.
 
 The `Guardfile` stored on the repos is _currently configured to use `spring`,_ but it can be easily modified for Zeus usage (like it was in legacy versions).
+
+When using Guard with Spring, if you need to restart just Spring, exit Guard and re-run it.
+
+
+### Tests: writing & running
+
+Wondering writing _which tests_ and _with what?_
+
+- Prefer [RSpec](https://www.relishapp.com/rspec/) for unit, requests & generic back-end testing. Especially any Unit testing for any base object (Factories, Decorators, Strategies, Services, ...) should be as exhaustive as possible: the more closer you are to the business-logic the more regression-free you should get.
+
+- We use [Cucumber](https://cucumber.io/docs/cucumber/api/) for writing front-end & integration testing, running different device drivers (using [Capybara](https://github.com/teamcapybara/capybara)) _directly on the build pipeline_, for all the feature specs in each supported device.
+
+All the features in the suite can still be tested locally using the default desktop Capybara driver with a background running `guard`, but _just one device will be tested_ (because this makes the long integration feature specs more tolerable on localhost).
+The remaining supported device screens will be tested once the build is locally green and can be pushed onto the Continuous Deployment pipeline.
+
+Check out our dedicated [WiKi page about in-depth principles and best-practice patterns](HOWTO-dev-in_depth_best_practices) for more details.
+
+
+### Manually testing with a specific physical device
+
+In case you'll find yourself curious about manually testing the running application on a specific physical device which is not listed in the devices run by the CD Pipeline, avoid editing the default Capybara driver in the configuration files: you'll just need to temporarily allow connections from any device connected to your LAN or Wi-Fi.
+
+To allow connections to a Rails server running locally:
+
+1. start the server binding to your LAN IP (i.e.: `rails s -b 192.168.0.XX`)
+
+2. make sure the default Rails port (`3000`) is accessible from the firewall configuration: `sudo ufw status`
+
+3. if the rule is missing, add it with
+   ```bash
+   $> sudo ufw allow from 192.168.0.0/24 to any port 3000 proto tcp
+   ```
+
+Routing the `localhost:3000` port to your LAN IP is overkill (most of the times).
 
 
 ---
@@ -89,29 +123,34 @@ Consider documenting what you do as much as an imperative to improve the quality
 
 - Don't take your mind processes fpr granted because what it seems so obvious today it will become inevitably foggy in months to come. _Even for yourself._
 
-- 'Don't believe it? _...Close your eyes for at least 10 seconds and try to picture yourself in a handful of years._
+- If the above sounds somewhat oblivious... _Close your eyes for at least 10 seconds and try to picture yourself in a handful of years._ Take the following as an exercise: the more you'll do it, the easier it will get to know what to write.
 
-  ...Don't read further, really count up to ten and slow it down while picturing my words...
-
-  _I MEAN IT._ :smile:
+  Don't read further but proceed with calm: really, relax up a bit, count up to ten and slow it down while picturing the future... (_I MEAN IT._ :smile:)
 
   _Have you really count up to ten?_ Make sure you do it.
 
-  Try saying _"Six months passing by..."_ in your head for at least 4 times, with your eyes closed, imagining each time Summer and Winter alternating, maybe with events occurring, try to experience life progressing: stuff like that.
+  If you're having trouble relaxing, try saying _"Six months passing by..."_ in your head for at least 2 or 3 times, with your eyes closed, imagining another period in your life in which that actually occurred. Try to experience "life progressing" and stuff like that.
 
-  ...Are you there yet? ...I hope so.
+  ...Are you there now? I hope so.
 
-  ...Well, now...
+  ...Well...
 
-  Imagine, for whatever reason it may be, that you really have to work again with the code you "just" wrote in this timeline. Just that piece of code, not the whole directory of files. Is the code obvious? It is clear? Be honest and answer that to yourself. I know, you don't want to write anything at all, but... Just add any comment or additional note to the code so that your future older self (or anybody else in your place, possibly dumber) may follow your current reasoning as quickly and easily as possible.
-  Just like that.
+  Imagine, for whatever reason it may be, that you really have to work again with the code you happen to wrote in this timeline. Just that single piece of code - not the whole directory of files. Is the code obvious? It is clear? Be honest and answer that to yourself. I know, you may not want to write anything at all, but... Just add any additional comment or note in the code so that your future older self (or anybody else in your place, possibly dumber) may follow your current reasoning as quickly and easily as possible.
 
-  'Wasn't hard, right?
+  Just like that. 'Wasn't hard, right?
 
 
 ## Additional generic coding principles:
 
-- Use code linters or static analysis to improve the code quality all the time (check-out the dedicated WiKi pages about that).
+- Check out our dedicated [WiKi page about in-depth principles and best-practice patterns](HOWTO-dev-in_depth_best_practices) for more details.
+
+- The "single-responsibility" principle should be one of your best friend: create objects that do just one thing and do that well. All custom objects should have dedicated specs.
+
+- Also, be accustomed to software patterns like "Factories", "Proxies" and "Strategy" or "Service Objects" as these will come in handy more often than you may think. Whenever you'll find yourself with a convoluted piece of Business Logic, that is probably a good place to start refactoring the code with one of these.
+
+- Prefer [ViewComponents](https://viewcomponent.org/) to reusable partials. ViewComponents are a first-class citizen in Rails 6.1+ and can be tested and previewed in isolation.
+
+- Use code linters (such as Rubocop) or any static analysis tool to improve the code quality all the time whenever possible.
 
 - Keep "cruft" production as low as possible and try to repay constantly the Technical Debt accumulated, because [Technical Debt inflates rather quickly and may affect the exact features for what you're accumulating it first](https://martinfowler.com/bliki/TechnicalDebt.html). (If you don't know what _Techincal Debt_ or _Cruft_ is, just check that link out.)
 
@@ -125,7 +164,7 @@ Consider documenting what you do as much as an imperative to improve the quality
 
 ## Notes on Developer effectiveness:
 
-Please, take the time to read the following [great article :link:](https://martinfowler.com/articles/developer-effectiveness.html) about maximizing developer effectiveness.
+Take the time to read the following [great article :link:](https://martinfowler.com/articles/developer-effectiveness.html) about maximizing developer effectiveness.
 
 This is just an extracted example:
 

@@ -7,8 +7,8 @@ _(:link: = external links)_
 
 ## Project overview
 
-- [Framework architecture](HOWTO-framework_architecture) birds-eye view
-- [DB main entities and structure](#) :construction:
+- [Framework architecture](HOWTO-prj-framework_architecture) birds-eye view
+- [DB structure overview](HOWTO-prj-DB_overview) :construction:
 - [Continuous Delivery Build Pipeline setup](HOWTO-devops-build_pipeline_setup): full spec suite run with code coverage & auto-deploy
 - [Goggles credentials: management and creation](HOWTO-dev-Goggles_credentials)
 

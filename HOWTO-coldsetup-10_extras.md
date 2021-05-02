@@ -161,7 +161,12 @@ $> docker exec -it goggles-main.staging sh
 Inside the console, testing a specific mailer:
 
 ```ruby
-> ApplicationMailer.generic_message('steve.alloro@gmail.com', 'Steve A.', "Testing purposes", "I'm writing from inside the app!").deliver_now
+> ApplicationMailer.generic_message( \
+    user_email:'steve.alloro@gmail.com', \
+    user_name: 'Steve A.', \
+    subject_text: "Testing purposes", \
+    content_body: "I'm writing from inside the app!" \
+  ).deliver_now
 ```
 
 

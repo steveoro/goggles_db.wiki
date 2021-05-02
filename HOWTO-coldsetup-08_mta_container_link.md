@@ -167,7 +167,12 @@ Or a bit more high-level, from the Rails application console:
 ```bash
 $# bundle exec rails c
 
-> ApplicationMailer.generic_message('steve.alloro@gmail.com', 'Steve A.', "Testing purposes", "I'm writing from inside the app!").deliver_now
+> ApplicationMailer.generic_message( \
+    user_email:'steve.alloro@gmail.com', \
+    user_name: 'Steve A.', \
+    subject_text: "Testing purposes", \
+    content_body: "I'm writing from inside the app!" \
+  ).deliver_now
 
 => # goes through, with no SSL
 ```

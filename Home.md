@@ -14,16 +14,11 @@ _(:link: = external links)_
 
 
 ### Goggles framework components
-- [DB engine README](https://github.com/steveoro/goggles_db#readme)
-- [API app README](https://github.com/steveoro/goggles_api#readme)
-- [Main app README](https://github.com/steveoro/goggles_main#readme)
-- [Chrono sub-app README](https://github.com/steveoro/goggles_chrono#readme) :construction:
-- [Admin app README](https://github.com/steveoro/goggles_admin2#readme) :construction:
-
-
-### Legacy apps (pre-v.7)
-- [Import app README](https://github.com/steveoro/goggles_import#readme) :construction:
-- [Admin app README](https://github.com/steveoro/goggles_admin#readme) _(archived)_
+- [DB engine](https://github.com/steveoro/goggles_db#readme)
+- [API app](https://github.com/steveoro/goggles_api#readme)
+- [Main app](https://github.com/steveoro/goggles_main#readme)
+- ~Chrono sub-app~ _(moved into `goggles_main`)_
+- [Admin app](https://github.com/steveoro/goggles_admin2#readme) :construction:
 
 
 ### Usage as Docker containers
@@ -121,11 +116,18 @@ _Store here any additional, relevant & useful article or blog post link._
 ### Webpacker, EM6 & Rails 6
 
 - [GoRails tutorial: how to include Bootstrap 4 into a new Rails 6 project](https://gorails.com/episodes/how-to-use-bootstrap-with-webpack-and-rails) :video: :link:
+- [Upgrading Webpacker](https://github.com/rails/Webpacker#upgrading) :link:
 
 - Posts about including jQuery in a Rails 6 project:
   - [Blog post: adding jQuery to Rails 6 WebPacker](https://millarian.com/rails/adding-jquery-to-rails6-webpacker/) :link:
   - [StackOverflow post about Bootstrap JS functions not loading in Rails 6/Webpacker](https://stackoverflow.com/questions/58195417/bootstrap-js-functions-not-loading-in-rails-6-webpacker) :link:
   - [Goggle Developers blog - web fundamentals: add touch support to your site](https://developers.google.com/web/fundamentals/design-and-ux/input/touch) :link:
+
+- Using Webpacker in a Rails Engine:
+  - [Blog post: sharing assets using Engines](https://phrase.com/blog/posts/sharing-assets-between-rails/) :link:
+  - [Webpacker v.5 docs about configuring and using Webpacker inside Rails Engines](https://github.com/rails/webpacker/blob/5-x-stable/docs/engines.md) :link:
+  - [Blog post: using Webpacker in Rails Engines](http://ben.vandgrift.com/posts/rails-engine-webpacker-1/) :link:
+  - [Blog post: bending Webpacker into Rails Engines](https://www.garytaylor.blog/2020/04/23/bending-webpack-into-rails-engines/) :link:
 
 
 ### Misc

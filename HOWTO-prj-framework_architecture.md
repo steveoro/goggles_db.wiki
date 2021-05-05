@@ -4,9 +4,12 @@
 
 Two web-apps are currently available:
 
-1. **Main client front-end UI** (project `goggles_main`); stand-alone Rails application used to search or check meeting results, swimmer progress, register new timings from live events (project `goggles_chrono`) & request their storage, mainly by way of API requests (project `goggles_api`). It can be run as a composed Docker container.
+1. **Main client front-end UI** (project `goggles_main`); stand-alone Rails application used to search or check meeting results, swimmer progress, register new timings from live events (`goggles_chrono`) & request their storage, mainly by way of API requests (`goggles_api`). It can be run as a composed Docker container.
 
 ![Goggles-v7 main](images/Goggles-v7_main.png)
+
+_[UPDATE 2020-05-05]: `goggles_chrono` has been **merged permanently** into `goggles_main` to simplify the overall build pipeline & reduce stack size & memory requirements for the running host._
+
 
 2. **Admin dashboard & interface UI** (project `goggles_admin`); stand-alone Rails application for most manual administrative tasks. It can be run as a composed Docker container.
 
@@ -57,10 +60,17 @@ Micro-transactions are processed by the Main application as ActiveJobs and manag
 
   Main Rails web client / front-end. Includes both `goggles_db` & `goggles_chrono` gems. Can be run as a composed Docker service, which includes a running `goggles_api` container image (plus the actual database engine).
 
-- **[`goggles_chrono`](https://github.com/steveoro/goggles_chrono): Chrono UI sub-app**
-
-  Rails namespaced engine that wraps all the "Goggles Chrono" UI part and is included in the `goggles_main` project.
-
 - **[`goggles_admin2`](https://github.com/steveoro/goggles_admin2): Admin dashboard web app**
 
   Stand-alone Rails application that implements an admin web interface for managing the database and importing new data sets. Can be run as a stand-alone Docker container.
+
+
+### Footnote regarding **`goggles_chrono`** (ex-Chrono UI sub-app)
+
+_Any reference to the `goggles_chrono` repository or Project  you may find along in the source code or in this Wiki, has to be intended as referring to any `/chrono` endpoint or `Chrono::`-namespaced object that now resides in `goggles_main` project._
+
+The `goggles_chrono` project started as as a Dockerizable stand-alone application, very much alike `goggles_admin2`.
+
+It then evolved for a short while into a mountable Rails Engine (used by the Main UI), but then ended up being moved directly into `goggles_main`'s repo to simplify the overall build pipeline.
+
+Moreover, as of this writing (2021/05), encapsulating Webpacker assets inside a mountable engine is still too much convoluted and there isn't (yet) a proper "Rails way" to do it.

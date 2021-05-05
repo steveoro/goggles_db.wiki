@@ -228,30 +228,17 @@ Click on the "Deploy" button => click on "Promote now".
 ---
 
 
-### `goggles_chrono`
+### ~`goggles_chrono`~
 
-Chronometer sub-app for direct race timing recording, editing & upload. Isolated Engine mounted directly on `Main`.
+Chronometer sub-app for direct race timing recording, editing & upload.
 
-- [Semaphore 2.0](#): multi-staged build separated by testing context and job phases
-
-  => Multiple Cucumber runs to tests different devices & display sizes
-
-  => auto-updates code coverage at the end
-
-  => any tagged release on GitHub will yield another build, bearing the GitHub tag as parameter
-
-- [CodeClimate.com](#): code-coverage & maintainability build
-- [CodeCov.io](#): code-coverage & maintainability build
-- [Docker.org](#): container build; version-tagged images updated upon GitHub release publication
-- [FOSSA](#): license scan
-
-_(WIP: :construction:)_
+=> _[2021-05-05] Moved into `goggles_main`_
 
 
 ---
 
 
-### `goggles_admin`
+### `goggles_admin2`
 
 Admin UI, working stand-alone as a Docker container, interfacing directly to a server hosting the API container, runnable anywhere (typically: `localhost`).
 

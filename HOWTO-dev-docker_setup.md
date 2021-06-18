@@ -80,9 +80,9 @@ It is also possible to run Docker in "rootless" mode, but this currently has lim
 - `docker run --name container_name -d image_name` runs a container in _detached_ mode, (creating it with the specified name), using the Docker `image_name` factory image; if the `-d` flag is not present, the container will run in foreground and you will need to press <CTRL>-c to exit.
 
 
-- `docker stop container_name_or_id` stops a container running in the background.
+- `docker stop service_name_or_container_id` stops a container running in the background or in another process.
 
-- `docker stop container_name_or_id` stops a container running in the background.
+- `docker start container_id` will restart a previously stopped container.
 
 - `docker rm container_name_or_id` removes an existing container.
 

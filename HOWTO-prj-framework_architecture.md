@@ -23,23 +23,45 @@ A third Rails application, **Goggles Import** (project `goggles_import`, which w
 
 Both "Goggles Admin" & "Goggles Import" talk the main front-end ("Goggles Main") via API calls which, in turn, serializes changes to its back-end database.
 
-Some changes are immediately applied while others, deemed to be more "complex" or "critical", are enqueued and processed sequentially thorough a series of _"micro-transactions"_.
+There are 2 ways of changing & updating with the data stored in the database:
+
+1. by direct API call, usable when all required fields are known;
+2. by enqueueing _"micro-transactions"_, ideal when some of the required associations will be available or known later.
+
 
 
 ## About micro-transactions
 
 Each micro-transaction involves updating or creating a single specific database entity (such as `Meeting` or `MeetingIndividualResult`) and comes with implicit bindings to other linked entities (such as `MeetingSession` or `MeetingProgram`) or sub-entities (such as `CategoryType` or `EventType`).
 
-At individual transaction runtime, all linked data may be directly available allowing the transaction to complete. Some other time, obviously it may not.
+At runtime, when considering each individual transaction, all linked data may be directly available allowing the transaction to complete. At some other time, obviously this may not be the case.
 
-Thus, each micro-transaction can either be flagged as:
+Thus, each micro-transaction can be flagged as:
 
-- _successful_, if it can resolve all of its linked sub-entities data (the micro-transaction can be consumed);
-- _waiting_, if allegedly some of its needed data will become available later on (the micro-transaction will remain in the queue indefinitely);
-- _conflicting_, if it contains conflicting requests with existing data (meaning it can't safely overwrite existing data and _requires manual intervention_);
-- _failed_, if its data contains any kind of unrecoverable error (from the parsing of its source dataset or from wrongly-set or non-existing links).
+- _Solvable_, if it can resolve all of its linked sub-entities data.
+- _Unsolvable_, if allegedly some of its needed data will either become available later on or are completely missing. A micro-transaction can remain in the queue indefinitely in this state & can request manual intervention to be solved.
+- _Solved_ & _erasable_, if all the required bindings have been solved and the micro-transaction row can be consumed.
 
-Micro-transactions are processed by the Main application as ActiveJobs and managed by the Admin front-end.
+Micro-transactions are processed by the Main application as ActiveJobs and manually managed by the Admin (v2) front-end.
+
+```ascii
+                            +--------------+     +----------+    +----------+
+                     +----> |   solvable   +---->+  solved  +--->+ erasable |
+                     |      +--------------+     +----------+    +----------+
+                     |
+new ImportQueue +----+
+      row            |
+                     |      +--------------+
+                     +----> |  unsolvable  |
+                            +--------+-----+
+                                     |               check for data
+                                     +-----------+->    changes
+                                                 ^
+                                                 |         +
+                                                 |         |
+                                                 ^---------+
+```
+
 
 
 ---
@@ -60,7 +82,7 @@ Micro-transactions are processed by the Main application as ActiveJobs and manag
 
   Main Rails web client / front-end. Includes both `goggles_db` & `goggles_chrono` gems. Can be run as a composed Docker service, which includes a running `goggles_api` container image (plus the actual database engine).
 
-- **[`goggles_admin2`](https://github.com/steveoro/goggles_admin2): Admin dashboard web app**
+- **[`goggles_admin2`](https://github.com/steveoro/goggles_admin2): Admin dashboard web app** (v2)
 
   Stand-alone Rails application that implements an admin web interface for managing the database and importing new data sets. Can be run as a stand-alone Docker container.
 
@@ -71,6 +93,6 @@ _Any reference to the `goggles_chrono` repository or Project  you may find along
 
 The `goggles_chrono` project started as as a Dockerizable stand-alone application, very much alike `goggles_admin2`.
 
-It then evolved for a short while into a mountable Rails Engine (used by the Main UI), but then ended up being moved directly into `goggles_main`'s repo to simplify the overall build pipeline.
+Then, it evolved for a short while into a mountable Rails Engine (used by the Main UI) and, again, ended up being moved directly into `goggles_main`'s repo to simplify the overall build pipeline.
 
-Moreover, as of this writing (2021/05), encapsulating Webpacker assets inside a mountable engine is still too much convoluted and there isn't (yet) a proper "Rails way" to do it.
+Moreover, as of this writing (2021/05), encapsulating Webpacker assets inside a mountable engine is still too much convoluted for a Rails 6.0 application and there isn't (yet) a proper "Rails way" to do it.

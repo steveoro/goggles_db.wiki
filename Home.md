@@ -62,6 +62,7 @@ _(:link: = external links)_
 
 - [Maintenance mode](HOWTO-devops-maintenance)
 - [Capistrano supporting tasks](HOWTO-devops-capistrano_tasks)
+- [Do a "DB rebuild from dump" manually, step-by-step](HOWTO-devops-manual_rebuild_from_dump_steps.)
 
 
 ### Misc

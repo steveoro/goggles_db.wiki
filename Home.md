@@ -22,8 +22,8 @@ _(:link: = external links)_
 
 
 ### Usage as Docker containers
+- [GogglesMain Docker usage](HOWTO-dev-docker_usage_for_GogglesMain): GogglesMain as reference implementation _(overall / birds-eye look)_
 - [GogglesAPI Docker usage](HOWTO-dev-docker_usage_for_GogglesApi): GogglesApi as reference implementation _(in-depth guide)_
-- [GogglesMain Docker usage](#): WIP :construction:
 - [GogglesAdmin Docker usage](#): WIP :construction:
 
 

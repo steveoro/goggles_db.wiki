@@ -557,7 +557,7 @@ Considering the previous example, if we have an `invitation.deliver` method that
 invitation.deliver( UnsubscribeableMailer )
 ```
 
-The custom type `UnsubscribeableMailer` is injected as a parametric dependancy in `deliver`, which thus inverts the control of the implementation to the outside of the class you want to be extendable.
+The custom type `UnsubscribeableMailer` is injected as a parametric dependency in `deliver`, which thus inverts the control of the implementation to the outside of the class you want to be extendable.
 Instead of having the Mailer decide which kind of invitation message we have to send depending on its type (_active role_), it's mailer's type that automatically "decides" the only possible type of invitation that has to be sent (_passive role_ for invitation => _active role_ for mailer => _inversion of control_).
 
 

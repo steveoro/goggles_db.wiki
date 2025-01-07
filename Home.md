@@ -69,7 +69,7 @@ _(:link: = external links)_
 
 _General WiKi pages about specific topics._
 
-- [RVM Ruby OpenSSL Issue](HOWTO-rvm-openssl_issue) for latest Ubuntu versions
+- [RVM Ruby OpenSSL Issue](HOWTO-devops-rvm_openssl_issue) for latest Ubuntu versions
 - [SSH keys setup](HOWTO-devops-ssh_keys)
 - [SSL certificate setup](HOWTO-devops-SSL_server_setup)
 - [Logrotate setup](HOWTO-devops-logrotate)

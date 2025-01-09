@@ -69,7 +69,7 @@ _(:link: = external links)_
 
 _General WiKi pages about specific topics._
 
-- [RVM Ruby OpenSSL Issue](HOWTO-devops-rvm_openssl_issue) for latest Ubuntu versions
+- [set-up/compile RVM Ruby with OpenSSL depending on version](HOWTO-devops-rvm_openssl_issue) for latest Ubuntu versions
 - [SSH keys setup](HOWTO-devops-ssh_keys)
 - [SSL certificate setup](HOWTO-devops-SSL_server_setup)
 - [Logrotate setup](HOWTO-devops-logrotate)
@@ -78,6 +78,7 @@ _General WiKi pages about specific topics._
 - [Semi-manual or in-depth log analysis](HOWTO-devops-log_analysis)
 - [Apache2 protected content behind login wall](HOWTO-devops-Apache2_password_protect)
 - [Apache2 as a reverse proxy for containers](HOWTO-devops-Apache2_reverse_proxy_for_containers)
+- [Dev-containers intro & setup](HOWTO-devops-dev_containers)
 
 
 ### Cold-Deploy Server set-up

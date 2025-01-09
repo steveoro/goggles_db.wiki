@@ -83,6 +83,10 @@ Once the download is complete, unzip the .tar.gz file, which will create the rai
 
 Move the executable into your path so that it is ready to run from the command line.
 
+```bash
+$ sudo mv rails-new /usr/local/bin
+```
+
 To generate a new Rails application, you can run the following command:
 
 ```bash

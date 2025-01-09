@@ -57,8 +57,40 @@ At this point, you should be able to run `docker ps` without `sudo`.
 
 ## 2. install VS Code
 
-_(duh)_
+```bash
+$ sudo apt update
+$ sudo apt install code
+```
+
+Or use https://code.visualstudio.com/.
+
+Install the Dev Containers extension by downloading it from the VSCode marketplace if not already installed.
+VS Code's container configuration is stored in a `devcontainer.json` file inside your project.
+
+See https://code.visualstudio.com/docs/devcontainers/containers#_create-a-devcontainerjson-file for more details.
 
 
 ## 3. install 'rails-new'
 
+_References:_
+- https://github.com/rails/rails-new?tab=readme-ov-file#installation
+
+Go to the [latest release](https://github.com/rails/rails-new/releases) and download the executable for your platform (not the source code).
+
+For example, on M1 macOS this would be `rails-new-aarch64-apple-darwin.tar.gz`.
+
+Once the download is complete, unzip the .tar.gz file, which will create the rails-new executable.
+
+Move the executable into your path so that it is ready to run from the command line.
+
+To generate a new Rails application, you can run the following command:
+
+```bash
+rails-new myapp
+```
+
+Or with options:
+
+```bash
+rails-new myapp --main
+```

@@ -1,1 +1,64 @@
-testing
+# HOW-TO: dev-containers intro & setup
+
+_References:_
+
+- https://edgeguides.rubyonrails.org/getting_started_with_devcontainer.html
+- https://edgeguides.rubyonrails.org/install_ruby_on_rails.html#install-ruby-on-ubuntu
+- https://github.com/rails/rails-new?tab=readme-ov-file#installation
+- https://mise.jdx.dev/
+
+## 0. make sure SSH is set up:
+
+Follow, for example, https://linuxconfig.org/quick-guide-to-enabling-ssh-on-ubuntu-24-04:
+
+```bash
+$ sudo apt update
+$ sudo apt upgrade
+$ sudo apt install ssh
+$ sudo systemctl enable ssh
+$ sudo systemctl status ssh
+$ sudo systemctl start ssh
+$ sudo ufw allow ssh
+$ sudo ufw enable
+
+# Check that the ssh-agent is running:
+$ ssh-agent -s
+
+# Reuse any ssh identity carried or copied over from your previous laptop:
+# (Copy both private & .pub files before)
+$ ssh-add ~/.ssh/id_rsa
+```
+
+At this point, You should be able to clone any private repo from GitHub.
+Just make sure to use the "git@github.com:" prefix protocol for cloning, not "https:".
+
+
+## 1. install Docker
+
+Use `docker-ce`, which is more up-to-date than the default Ubuntu docker.io package.
+
+```bash
+$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+
+$ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+$ sudo apt update
+$ sudo apt install docker-ce -y
+$ sudo systemctl status docker
+$ sudo usermod -aG docker $USER
+
+# Update groups and display renewed groups for current user:
+$ newgrp
+$ groups $USER
+```
+
+At this point, you should be able to run `docker ps` without `sudo`.
+
+
+## 2. install VS Code
+
+_(duh)_
+
+
+## 3. install 'rails-new'
+
